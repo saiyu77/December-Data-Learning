@@ -1,1 +1,23 @@
+1. Five-minute recall quiz
+What is the difference between WHERE and HAVING?
+= Both are used when we require to set a condition, WHERE is used for normal condition after SELECT AND FROM. However, HAVING clause is only used when we used GROUP BY in the query.
 
+Why do we use GROUP BY?
+= GROUP BY is used to do aggregation of the data or a category. For example: when we need to find the total successful transaction per merchant then we use GROUP BY for merchant_id.
+
+What does COUNT(*) count?
+= COUNT(*) literally counts everything even the null value. It gives us the value of total rows in the dataset.
+
+What is the difference between COUNT(*) and COUNT(column_name)?
+= COUNT(*) is used to count everything even the value which are null, while COUNT(column_name) counts only that specified column ignoring the null value.
+
+If you want to calculate the total successful transaction amount for each merchant, which three SQL concepts would you use?
+= The three sql concept i would use is SUM(), GROUP BY and HAVING. 
+
+2. Fifteen-minute lesson: Think before you write SQL
+"Find the total successful transaction amount for each merchant."
+
+SELECT merchant_id, SUM(amount)
+FROM transaction
+GROUP BY merchant_id
+HAVING transactions = 'SUCCESS'

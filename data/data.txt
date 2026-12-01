@@ -17,7 +17,11 @@ If you want to calculate the total successful transaction amount for each mercha
 2. Fifteen-minute lesson: Think before you write SQL
 "Find the total successful transaction amount for each merchant."
 
-SELECT merchant_id, SUM(amount)
+SELECT merchant_id, count(merchant_id), SUM(transaction_amount)
 FROM transaction
+WHERE status = 'SUCCESS'
 GROUP BY merchant_id
-HAVING transactions = 'SUCCESS'
+HAVING count(*) >= 2;
+
+
+

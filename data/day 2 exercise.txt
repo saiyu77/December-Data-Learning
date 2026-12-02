@@ -1,17 +1,32 @@
 What does GROUP BY merchant_id do?
-
-
+= It groups merchant with same id together, for eg: in the transactions table we grouped merchant_id 1,2 and 3 to find their successful transaction.
 
 When do we use HAVING instead of WHERE?
-
-
+= Having is used only after group by clause and to do various aggregation in the grouped categories whereas where condition is used before grouping.
 
 What is the difference between COUNT(*) and COUNT(column)?
-
-
+= The difference between them is count(*) gives the value of columns even those with null values while count(column) gives us non-null value of column.
 
 If you want to count successful transactions only, which SQL function or technique could help you?
-
-
+= If i want to count the successful transaction only, i would use count(*) to count the status and where condition to set the status to success.
 
 What does CASE WHEN do in SQL?
+= Case when in sql acts as an if condition where it chooses which statement should execute based on the given conditions.
+
+Your manager wants a report containing:
+- Merchant ID
+- Total number of transactions
+- Successful transaction count
+- Failed transaction count
+- Successful transaction amount
+
+SELECT merchant_id, COUNT(*) AS total_count,
+COUNT(CASE WHEN status = 'SUCCESS' THEN 1 ELSE NULL END) AS success_count, 
+COUNT(CASE WHEN status = 'FAILED' THEN 1 ELSE NULL END) AS failed_count,
+SUM(CASE WHEN status = 'SUCCESS' THEN transaction_amount ELSE 0 END) AS success_amount
+FROM transactions
+GROUP BY merchant_id;
+
+
+"How would you calculate the success rate of transactions for each merchant?"
+= to calculate the successful transaction rate of each merchant we need to first group the merchant and divide number of successful transaction by total attempted transaction multiplied by 100%.

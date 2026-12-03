@@ -15,3 +15,13 @@ What does GROUP BY merchant_id ensure in our merchant report?
 
 
 If we have merchant information in one table and transaction information in another, what SQL concept would we use to combine them?
+
+
+Business problem
+Your manager wants a merchant performance report containing:
+1. Merchant name
+2. Bank name
+3. Total number of transactions
+4. Successful transaction count
+5. Total successful transaction amount
+Only include merchants with at least one successful transaction.

@@ -1,0 +1,17 @@
+What is the difference between WHERE and HAVING?
+
+
+
+What does CASE WHEN do?
+
+
+
+Why did we use COUNT(CASE WHEN status = 'SUCCESS' THEN 1 END) in yesterday's query?
+
+
+
+What does GROUP BY merchant_id ensure in our merchant report?
+
+
+
+If we have merchant information in one table and transaction information in another, what SQL concept would we use to combine them?

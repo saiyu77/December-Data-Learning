@@ -1,0 +1,36 @@
+What is the difference between WHERE and HAVING?
+= WHERE is a condition used before group by whereas having is also a condition statement used after the group by and can do various aggregation.
+
+What does CASE WHEN do?
+= Case when acts as an if-statement in sql which run when the condition provided is true.
+
+Why did we use COUNT(CASE WHEN status = 'SUCCESS' THEN 1 END) in yesterday's query?
+= we used the following query to add up the status if the transaction was success like a counter.
+
+What does GROUP BY merchant_id ensure in our merchant report?
+= group by merchant_id groups up those merchants to give the overall report of that merchant like successful transaction count and amount.
+
+If we have merchant information in one table and transaction information in another, what SQL concept would we use to combine them?
+= If the merchant information is in one table and transaction was in another then we use sql JOINS , depending on the condition we used several joins such as left join, right join, inner join and outer join.
+
+Business problem
+Your manager wants a merchant performance report containing:
+1. Merchant name
+2. Bank name
+3. Total number of transactions
+4. Successful transaction count
+5. Total successful transaction amount
+Only include merchants with at least one successful transaction.
+
+SELECT m.merchant_name, m.bank, count(*) as total_count,
+COUNT(CASE WHEN t.status = 'SUCCESS' THEN 1 ELSE NULL END) as success_count,
+SUM(CASE WHEN t.status = 'SUCCESS' THEN amount ELSE 0 END) as sucess_amount
+FROM merchants m 
+INNER JOIN transaction t 
+ON m.merchant_id = t.merchant_id
+GROUP BY m.merchant_id, m.merchant_name, m.bank;
+
+"What is the difference between INNER JOIN and LEFT JOIN? Can you give me a practical example?"
+= The difference between them are:
+INNER JOIN: they include information matching in both tables for eg: in this case when i used inner join i got only the details for merchant_id 1,2 and 3. 
+LEFT JOIN: this include the information from the left table whether the right table info exist or not for eg: using left join also gave me the information of all the merchant_id include the 4 but the amount was 0.

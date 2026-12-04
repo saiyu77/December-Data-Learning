@@ -23,19 +23,9 @@ with merchant_transaction_details as(
     ORDER BY 5 DESC
 )
 
-correct answer:
-with merchant_transaction_details as(
-    SELECT m.merchant_id, m.merchant_name, m.bank, 
-    COUNT(CASE WHEN status = 'SUCCESS' THEN 1 END) as success_count,
-    SUM(CASE WHEN status = 'SUCCESS' THEN amount ELSE 0 END) as success_amount 
-    FROM merchants m
-    LEFT JOIN transaction t
-    ON m.merchant_id = t.merchant_id
-    GROUP BY m.merchant_id,m.merchant_name,m.bank
-    ORDER BY 5 DESC
-)
-
 SELECT * FROM merchant_transaction_details;
+
+correct way to do it.
 
 WITH merchant_transaction_details AS (
     SELECT

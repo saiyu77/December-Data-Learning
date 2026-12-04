@@ -1,11 +1,21 @@
 1. What is the main difference between INNER JOIN and LEFT JOIN?
+= INNER JOIN gives only the matching records from the tables while LEFT JOIN gives records from left table and only matching records from the right table.
+
 2. After a LEFT JOIN, why can COUNT(*) give a misleading transaction count?
+= COUNT(*) gives the count of all rows including the null values so using it after LEFT JOIN will not gives the accurate total count needed.
+
 3. What is the difference between WHERE and HAVING?
+= WHERE is used before grouping any categories for the condition while HAVING is used to perform aggregtion on grouped categories.
+
 4. What does this expression count?
 COUNT(CASE WHEN status = 'SUCCESS' THEN 1 END)
-
+= The above expression counts the transaction if the condition is true i.e status = 'SUCCESS' by adding 1.
 
 5. Suppose you need the total successful transaction amount per merchant. Which three SQL operations would you use, and in what order would you plan them?
+= If I need to find the total successful transaction amount per merchant. I would use the following sql operations:
+a. SUM : It is used as a aggregation operation to add the amount. 
+b. CASE WHEN : The if-statement that run when the status = 'SUCCESS' incrementing the successful amount
+c. GROUP BY : It groups merchant with same id together to find their final successful amount.
 
   Your task
 Create a SQL query using a CTE that produces a merchant-level report with:
@@ -20,3 +30,53 @@ Requirements:
 3. Include all four merchants, even if a merchant has no successful transactions.
 4. Show zero rather than NULL for missing transaction counts and amounts.
 5. Group the results correctly.
+
+with merchant_transaction_details as(
+    SELECT m.merchant_id, m.merchant_name, m.bank, 
+    COUNT(CASE WHEN status = 'SUCCESS' THEN 1 END) as success_count,
+    SUM(CASE WHEN status = 'SUCCESS' THEN amount ELSE 0 END) as success_amount 
+    FROM merchants m
+    LEFT JOIN transaction t
+    ON m.merchant_id = t.merchant_id
+    GROUP BY m.merchant_id,m.merchant_name,m.bank
+    ORDER BY 5 DESC
+)
+
+correct answer:
+with merchant_transaction_details as(
+    SELECT m.merchant_id, m.merchant_name, m.bank, 
+    COUNT(CASE WHEN status = 'SUCCESS' THEN 1 END) as success_count,
+    SUM(CASE WHEN status = 'SUCCESS' THEN amount ELSE 0 END) as success_amount 
+    FROM merchants m
+    LEFT JOIN transaction t
+    ON m.merchant_id = t.merchant_id
+    GROUP BY m.merchant_id,m.merchant_name,m.bank
+    ORDER BY 5 DESC
+)
+
+SELECT * FROM merchant_transaction_details;
+
+WITH merchant_transaction_details AS (
+    SELECT
+        merchant_id,
+        COUNT(*) AS success_count,
+        SUM(amount) AS success_amount
+    FROM transaction
+    WHERE status = 'SUCCESS'
+    GROUP BY merchant_id
+)
+
+SELECT
+    m.merchant_id,
+    m.merchant_name,
+    m.bank,
+    COALESCE(mt.success_count, 0) AS success_count,
+    COALESCE(mt.success_amount, 0) AS success_amount
+FROM merchants m
+LEFT JOIN merchant_transaction_details mt
+    ON m.merchant_id = mt.merchant_id
+ORDER BY success_amount DESC;
+SELECT * FROM merchant_transaction_details;
+
+"What is a CTE, and why would you use one instead of writing a single nested query?"
+CTE stands for Common Table expression. Its simply a temporary table with result that can be reused. It is helpful when we want to breakdown complex query into various layers making it easy to read instead of writing it under a single nested query.

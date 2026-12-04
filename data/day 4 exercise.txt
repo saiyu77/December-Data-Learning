@@ -1,0 +1,22 @@
+1. What is the main difference between INNER JOIN and LEFT JOIN?
+2. After a LEFT JOIN, why can COUNT(*) give a misleading transaction count?
+3. What is the difference between WHERE and HAVING?
+4. What does this expression count?
+COUNT(CASE WHEN status = 'SUCCESS' THEN 1 END)
+
+
+5. Suppose you need the total successful transaction amount per merchant. Which three SQL operations would you use, and in what order would you plan them?
+
+  Your task
+Create a SQL query using a CTE that produces a merchant-level report with:
+- merchant_id
+- merchant_name
+- bank
+- Total number of successful transactions
+- Total successful transaction amount
+Requirements:
+1. Use a CTE to calculate successful transaction metrics.
+2. Join the CTE with the merchants table.
+3. Include all four merchants, even if a merchant has no successful transactions.
+4. Show zero rather than NULL for missing transaction counts and amounts.
+5. Group the results correctly.

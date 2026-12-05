@@ -1,0 +1,63 @@
+1. What does WITH do in a SQL query?
+  = The WITH in a SQL query indicate that it is a CTE(Common Table Expression) which is a temporary named result used to make the queries easier to understand and debug.
+  
+2. Why did we use LEFT JOIN outside the CTE in yesterday's exercise?
+  = We used LEFT JOIN outside the CTE because the CTE should first calculated the transactional metrics than we join the table outside it.
+  
+3. What does COALESCE(value, 0) do?
+  = COALESCE(value, 0) returns the first non-NULL value 
+  
+4. What is the difference between COUNT(*) and COUNT(transaction_id)?
+  = The main difference between them is COUNT(*) counts all the rows including the null values while COUNT(transaction_id) count the transaction_id column ignoring the null values.
+  
+5. If you want to find transactions whose amount is greater than the overall average, what should calculate the average?
+  = In this case, we use subqueries which is generally a query inside another query (nested query). While the inner query calculates the average amount, the outer query find the greater than the average query.
+
+Your business question
+The business team wants to identify successful transactions whose amount is greater than the average amount of all successful transactions.
+
+Your SQL query should return:
+- transaction_id
+- merchant_id
+- amount
+Requirements:
+1. Use a subquery.
+2. Calculate the average using only successful transactions.
+3. Return only successful transactions.
+4. Return transactions with amounts strictly greater than the calculated average.
+5. Sort the result by amount in descending order.
+
+SELECT transaction_id, merchant_id, amount
+FROM transactions_v2
+WHERE amount > (
+    SELECT AVG(amount) from transactions_v2
+    WHERE status = 'SUCCESS')
+GROUP BY merchant_id, transaction_id
+ORDER BY amount DESC;
+
+correct query:
+  SELECT
+    transaction_id,
+    merchant_id,
+    amount
+FROM transactions_v2
+WHERE status = 'SUCCESS'
+  AND amount > (
+      SELECT AVG(amount)
+      FROM transactions_v2
+      WHERE status = 'SUCCESS'
+  )
+ORDER BY amount DESC;
+
+Imagine an interviewer asks:
+
+"What is a subquery? Explain a practical situation where you would use one in a data analytics task."
+= Subquery in SQL is a query written inside another query. It is used in complex queries with multiple steps as it is useful in filtering and aggregation
+  For eg:
+  SELECT amount FROM transaction
+  WHERE amount > (SELECT AVG(amount) FROM transaction);
+
+  The INNER QUERY runs first, it find the average amount and then moves to OUTER QUERY which takes only the amount than the average amount.
+
+Bonus: What's the difference between using IN and = with a subquery?
+  = The difference between them is we use them in where condition but they differ on the purpose we use. The IN is used when the query returns multiple values at once while the = in subquery can only return one value. 

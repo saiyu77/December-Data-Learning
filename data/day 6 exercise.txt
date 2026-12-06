@@ -1,13 +1,17 @@
 What is the difference between a CTE and a subquery?
+= The difference between them is a CTE(Common Table Expression) is a temporary named result that we create in a query so we can use it in our main query, it starts with "WITH" whereas a subquery is a query nested within another query mainly used for aggregation and filtering.
 
 Why did we need the successful-status condition in both parts of yesterday's query?
+= We needed to make the both status to be "SUCCESS" because making only one of the status success doesn't integrate the queries to pick that therefore we need to keep both inner query and outer query status success.
 
 What does AVG(amount) calculate?
+= The AVG(amount) calculates the average value of the amount, it first finds all the sum of that amount and divide it by the total number of the amount it had.
 
 What is the difference between COUNT(*) and COUNT(transaction_id)?
+= The difference between them is COUNT(*) counts the total rows including the null values while COUNT(transaction_id) counts the transaction_id column but doesn't include the null value. 
 
 If you want to calculate the total amount per merchant while keeping every transaction visible, would you use only GROUP BY or a window function? Why?
-
+= If i want to calculate the total amount per merchant while keeping every transaction visible then i would use window function instead of GROUP BY because window function calculates across related rows while keeping the original rows intact while GROUP BY combines rows into summary values.
 
 Business question
 The analytics team wants to identify the highest-value successful transactions for each merchant.
@@ -24,5 +28,70 @@ Give the highest transaction amount rank 1.
 Use ROW_NUMBER().
 Sort the final results by merchant ID and transaction rank.
 
+SELECT transaction_id, merchant_id, amount,
+row_number() OVER( 
+    PARTITION BY merchant_id
+    ORDER BY amount DESC
+) AS transaction_rank
+FROM transactions_v2
+WHERE status = 'SUCCESS'
+ORDER BY merchant_id, transaction_id;
+
+output:
+transaction_id	merchant_id	amount	transaction_rank
+101            	1	          500.00	1
+103	            2	          800.00	1
+105	            3	          400.00	2
+106           	3	          600.00	1
+107	            4	          1000.00	1
 
 What is the difference between GROUP BY and a window function? When would you use each?"
+= What is the difference between a CTE and a subquery?
+= The difference between them is a CTE(Common Table Expression) is a temporary named result that we create in a query so we can use it in our main query, it starts with "WITH" whereas a subquery is a query nested within another query mainly used for aggregation and filtering.
+
+Why did we need the successful-status condition in both parts of yesterday's query?
+= We needed to make the both status to be "SUCCESS" because making only one of the status success doesn't integrate the queries to pick that therefore we need to keep both inner query and outer query status success.
+
+What does AVG(amount) calculate?
+= The AVG(amount) calculates the average value of the amount, it first finds all the sum of that amount and divide it by the total number of the amount it had.
+
+What is the difference between COUNT(*) and COUNT(transaction_id)?
+= The difference between them is COUNT(*) counts the total rows including the null values while COUNT(transaction_id) counts the transaction_id column but doesn't include the null value. 
+
+If you want to calculate the total amount per merchant while keeping every transaction visible, would you use only GROUP BY or a window function? Why?
+= If i want to calculate the total amount per merchant while keeping every transaction visible then i would use window function instead of GROUP BY because window function calculates across related rows while keeping the original rows intact while GROUP BY combines rows into summary values.
+
+Business question
+The analytics team wants to identify the highest-value successful transactions for each merchant.
+
+Write a query that returns:
+transaction_id
+merchant_id
+amount
+transaction_rank
+Requirements:
+Include only successful transactions.
+Rank transactions separately for each merchant.
+Give the highest transaction amount rank 1.
+Use ROW_NUMBER().
+Sort the final results by merchant ID and transaction rank.
+
+SELECT transaction_id, merchant_id, amount,
+row_number() OVER( 
+    PARTITION BY merchant_id
+    ORDER BY amount DESC
+) AS transaction_rank
+FROM transactions_v2
+WHERE status = 'SUCCESS'
+ORDER BY merchant_id, transaction_rank;
+
+output:
+transaction_id	merchant_id	amount	transaction_rank
+101            	1	          500.00	1
+103	            2	          800.00	1
+106           	3	          600.00	1
+105	            3	          400.00	2
+107	            4	          1000.00	1
+
+What is the difference between GROUP BY and a window function? When would you use each?"
+= The GROUP BY combines the rows into summary values while window function calculates across related rows keeping the original rows intact. We use GROUP BY when we only care about group-related level totals, counts and when we need to filter the aggregated columns while window function are used when we want to see the overview of the rows and grouped rows and when we want to use row_number(), rank() and dense_rank() to rank the grouped-rows. 

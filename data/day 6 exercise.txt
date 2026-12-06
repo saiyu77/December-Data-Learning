@@ -1,0 +1,28 @@
+What is the difference between a CTE and a subquery?
+
+Why did we need the successful-status condition in both parts of yesterday's query?
+
+What does AVG(amount) calculate?
+
+What is the difference between COUNT(*) and COUNT(transaction_id)?
+
+If you want to calculate the total amount per merchant while keeping every transaction visible, would you use only GROUP BY or a window function? Why?
+
+
+Business question
+The analytics team wants to identify the highest-value successful transactions for each merchant.
+
+Write a query that returns:
+transaction_id
+merchant_id
+amount
+transaction_rank
+Requirements:
+Include only successful transactions.
+Rank transactions separately for each merchant.
+Give the highest transaction amount rank 1.
+Use ROW_NUMBER().
+Sort the final results by merchant ID and transaction rank.
+
+
+What is the difference between GROUP BY and a window function? When would you use each?"

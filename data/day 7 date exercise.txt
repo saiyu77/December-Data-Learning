@@ -1,9 +1,45 @@
 What does PARTITION BY do in a window function?
+= PARTITION BY works like a GROUP BY but for window calculation without collapsing the rows.
 
 What's the difference between ROW_NUMBER() and RANK()?
+= ROW_NUMBER() assigns a unique sequential number even if there are same values while RANK() assigns ranking after leaving gap after ties.
 
 Why do we use ORDER BY inside OVER()?
+= We use ORDER BY inside OVER() after the PARTITION BY to sort the grouped rows in ascending or descending order.
 
 What is the difference between GROUP BY and a window function?
+= The difference between them is GROUP BY combines rows into summary rows while windows functions calculates across related rows keeping the original rows intact.
 
 If you want to calculate the total successful transaction amount per merchant while keeping individual transactions visible, which SQL technique would you use?
+= If we want to calculate the total successful transaction amount per merchant while keeping individual transaction visible then we use window function, the main objective for using window function is that it calculates the related rows usimg SUM() of the amount and PARTITION BY merchant_id as the result we can see both the original amount and the summed amount per merchant.
+
+Business question
+The analytics team wants a daily report showing successful transaction activity.
+
+Your query should return:
+1. Transaction date
+2. Total number of successful transactions
+3. Total successful transaction amount
+Requirements:
+- Include only successful transactions.
+- Group the data by transaction date, ignoring the time component.
+- Count the successful transactions.
+- Calculate the total successful transaction amount.
+- Sort by transaction date in ascending order.
+
+SELECT date_trunc('day', transaction_date) as txn_date, COUNT(transaction_id) as success_count,
+SUM(amount) as success_amount
+FROM txn
+WHERE status = 'SUCCESS'
+GROUP BY date_trunc('day', transaction_date)
+ORDER BY txn_date ASC;
+
+txn_date	success_count	success_amount
+2026-12-01	2	1300
+2026-12-02	2	700
+2026-12-03	2	1300
+2026-12-04	1	900
+Imagine an interviewer asks:
+
+"How would you calculate the total successful transaction amount for each month using SQL?"
+= If we want to calculate the total successful transaction amount for each month using the date_trunc() on the transaction date targeting the month and to find the total amount I would use the sum(amount) function with the condition WHERE status = 'SUCCESS' and finally using GROUP BY to combines the months.

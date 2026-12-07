@@ -1,0 +1,9 @@
+What does PARTITION BY do in a window function?
+
+What's the difference between ROW_NUMBER() and RANK()?
+
+Why do we use ORDER BY inside OVER()?
+
+What is the difference between GROUP BY and a window function?
+
+If you want to calculate the total successful transaction amount per merchant while keeping individual transactions visible, which SQL technique would you use?

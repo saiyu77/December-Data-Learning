@@ -1,0 +1,28 @@
+1. What's the difference between NULL and zero?
+2. Why does COUNT(amount) ignore NULL values?
+3. What does COALESCE(amount, 0) do?
+4. If a LEFT JOIN returns one unmatched merchant, what would COUNT(*) return for that merchant?
+5. What's the difference between filtering individual records with WHERE and filtering grouped results with HAVING?
+
+Business question
+The analytics team wants a report containing the number of successful transactions and their total available transaction amount for each merchant.
+
+The report should include:
+- merchant_id
+- successful_count
+- successful_amount
+
+The analyst wrote this query:
+SELECT
+    merchant_id,
+    COUNT(amount) AS successful_count,
+    SUM(amount) AS successful_amount
+FROM transactions_v2
+WHERE status = 'FAILED'
+GROUP BY merchant_id, amount
+ORDER BY successful_amount DESC;
+
+There are multiple logical mistakes.
+Your job is to identify and correct them.
+
+"Your SQL query runs successfully, but the dashboard displays incorrect transaction totals. How would you investigate the problem?"

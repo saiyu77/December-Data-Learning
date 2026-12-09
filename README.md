@@ -83,9 +83,9 @@
 
 | Date | What You'll Study and Practise |
 |---|---|
-| Dec 29 | Prepare your data analyst CV, LinkedIn profile, portfolio and application tracker. |
-| Dec 30 | Full technical interview simulation: SQL, Excel, Python, statistics, dashboards and business case questions. |
-| Dec 31 | Final portfolio presentation, self-assessment, internship handover checklist and January job-search strategy. |
+| Dec 29 | Prepare your data analyst CV, LinkedIn profile, portfolio. |
+| Dec 30 | Revise SQL, Excel, Python, statistics, dashboards and business case questions. |
+| Dec 31 | Final portfolio presentation, self-assessment. |
 
 ---
 

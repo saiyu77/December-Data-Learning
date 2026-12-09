@@ -1,0 +1,48 @@
+What does DATE_TRUNC('month', transaction_date) do?
+= DATE_TRUNC('month', transaction_date) in sql is used to round the transaction_date to the start of the month.
+
+Why do we use >= start_date and < next_day when filtering timestamps?
+= We use >= start_date as start_inclusive as it is the date we want to start the count and < next_day is called end_exclsuive as we keep the end of that date so the next date is not count when we use '<'.
+
+What is the difference between PARTITION BY and GROUP BY?
+= PARTITION BY is used in window function to calculate the related rows while keeping the original rows intact while GROUP BY combines the rows into summary rows.
+
+Does ROW_NUMBER() assign the same number to two rows with equal amounts?
+= No, ROW_NUMBER() doesn't assign the same number to two rows with equal amount, it actually assigns sequential unique value to each value.
+
+If you want to retain individual transactions while calculating a merchant's total amount, which SQL technique would you use?
+= In this case , we use SUM(amount) inside windows function with PARTITION BY with merchant_id so in this way we get the total amount but also we can see the original amount.
+
+Business question
+
+The analytics team wants to identify merchants with missing transaction amounts and understand how many successful transactions have usable amount data.
+Create a merchant-level report containing:
+merchant_id
+total_transactions
+successful_transactions
+successful_with_amount
+successful_missing_amount
+successful_amount_total
+
+Requirements
+Include all transactions when calculating total_transactions.
+Count only successful transactions for successful_transactions.
+Count successful transactions with a non-NULL amount for successful_with_amount.
+Count successful transactions with a NULL amount for successful_missing_amount.
+Calculate the total of available successful amounts.
+Group the results by merchant.
+
+SELECT merchant_id, COUNT(*) as total_transactions, 
+COUNT(CASE WHEN status = 'SUCCESS' THEN 1 END) as successful_transactions,
+COUNT(CASE WHEN status = 'SUCCESS' AND amount IS NOT NULL THEN 1 END) as successful_with_amount,
+COUNT(CASE WHEN status = 'SUCCESS' AND amount IS NULL THEN 1 END) as successful_missing_amount,
+SUM(CASE WHEN status = 'SUCCESS' THEN amount ELSE 0 END) as successful_amount_total
+FROM NULL_TXN
+GROUP BY merchant_id;
+
+"How do you handle NULL values in SQL, especially when calculating financial metrics?"
+= When handling NULL values in SQL, I first identify why the data is missing instead of automatically 
+treating it as zero. I can use IS NULL and IS NOT NULL to identify missing values. COALESCE() can replace
+NULL with a default value for reporting, while NULLIF() can help avoid division-by-zero errors. I also use
+CASE WHEN to classify missing and available values. For financial metrics, I make sure that replacing NULL
+does not change the actual business meaning.

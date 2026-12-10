@@ -1,8 +1,17 @@
 1. What's the difference between NULL and zero?
+= The difference between them is NULL means that the value doesn't exist or unavailable whereas zero is a value that exist as a number 0.
+
 2. Why does COUNT(amount) ignore NULL values?
+= COUNT(amount) is designed only to count actual values that are present while ignoring the null values.
+
 3. What does COALESCE(amount, 0) do?
+= The aim of COALESCE(amount,0) is to return 0 if the amount is NULL.
+
 4. If a LEFT JOIN returns one unmatched merchant, what would COUNT(*) return for that merchant?
+= If a LEFT JOIN returns one unmatched merchant, the COUNT(*) returns even the count of that unmatched merchant because it include the null values.
+
 5. What's the difference between filtering individual records with WHERE and filtering grouped results with HAVING?
+= Both WHERE and HAVING is used as a condition , but WHERE is used for individual rows before grouping while HAVING is used to filter the grouped values where even aggregation calculations are possible.
 
 Business question
 The analytics team wants a report containing the number of successful transactions and their total available transaction amount for each merchant.
@@ -15,7 +24,7 @@ The report should include:
 The analyst wrote this query:
 SELECT
     merchant_id,
-    COUNT(amount) AS successful_count,
+    COUNT(*) AS successful_count,
     SUM(amount) AS successful_amount
 FROM transactions_v2
 WHERE status = 'FAILED'
@@ -25,4 +34,25 @@ ORDER BY successful_amount DESC;
 There are multiple logical mistakes.
 Your job is to identify and correct them.
 
+= The mistake i found in this query is :
+1. The status was written as 'FAILED' but it should have been 'SUCCESS' cause we want the result to be successful count and amount
+2. The next thing was with the GROUP BY , we only want the merchant_id to be grouped not the amount , amount is to calculated
+
+The correct query should be :
+SELECT
+    merchant_id,
+    COUNT(amount) AS successful_count,
+    SUM(amount) AS successful_amount
+FROM transactions_v2
+WHERE status = 'SUCCESS'
+GROUP BY merchant_id
+ORDER BY successful_amount DESC;
+
 "Your SQL query runs successfully, but the dashboard displays incorrect transaction totals. How would you investigate the problem?"
+= Not just because the query ran successfully doesn't mean the content was correct. The first is to fully understand what is being asked, then we check if the correct aggregation is used such as SUM, AVG etc , we also check if the table we are using contain accurate information like is there NULL values , lastly we need to check if the GROUP BY is done on correct column or if any condition is used with WHERE and HAVING. 
+
+IMPROVED VERSION:
+"First, I would understand the business requirement and verify whether the query is answering the correct question.
+Then I would check the source data, filtering conditions and aggregation logic.
+I would also inspect the JOIN relationships to identify missing or duplicated records, because they can inflate transaction totals.
+Finally, I would validate the results against the original data using smaller queries and compare the calculated metrics with the expected business logic."

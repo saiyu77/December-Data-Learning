@@ -1,0 +1,43 @@
+1. What is the difference between COUNT(*) and COUNT(amount)?
+2. What does COALESCE() do?
+3. Why can a LEFT JOIN create misleading transaction totals?
+4. What is the difference between GROUP BY and a window function?
+5. Why should we validate a SQL query even when it executes without errors?
+
+Hands-on task — Analyse your existing E-commerce project (30 minutes)
+Reuse an existing project
+Open your existing E-commerce Sales Dashboard workbook.
+
+You previously organised it into:
+- Working Sheet
+- Pivot Table
+- Dashboard
+Your columns include:
+
+Order date, Year, Month, Product Name, Category, Region, Quantity, Sales, Profit, Profit Margin
+Business scenario
+Imagine you're presenting your sales performance to a manager.
+
+They want to understand which categories and regions contribute most to business performance.
+Your task
+Create two PivotTables.
+
+PivotTable 1 — Category performance
+Field	Placement
+Category	Rows
+Sales	Values (Sum)
+Profit	Values (Sum)
+Quantity	Values (Sum)
+
+PivotTable 2 — Regional performance
+Field	Placement
+Region	Rows
+Sales	Values (Sum)
+Profit	Values (Sum)
+
+Then calculate these three KPIs:
+1. Total sales.
+2. Total profit.
+3. Overall profit margin.
+
+"How would you use Excel to analyse sales performance across different product categories and regions?"

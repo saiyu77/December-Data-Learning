@@ -1,0 +1,88 @@
+1. What is the difference between COUNT(*) and COUNT(amount)?
+= The difference between them is COUNT(*) counts rows including the NULL values while COUNT(amount) counts columns but ignore the null values.
+  
+2. What does COALESCE() do?
+= COALESCE() returns the first non-null value , suppose we write COALESCE(amount,0) that mean that if the amount is NULL then return the result as 0.
+
+3. Why can a LEFT JOIN create misleading transaction totals?
+= LEFT JOIN can create misleading transaction totals because LEFT JOIN joins the table from left table and matching information from right table, if the value doesn't match then it results in NULL, so we finding the total sum , COUNT(amount) will ignore the NULL value resulting in inaccurate conclusion. Also left join might create deduplication if both tables can same values.
+
+4. What is the difference between GROUP BY and a window function?
+= GROUP BY groups rows into summary values while window function calculates the related rows also keeping the original rows intact.
+
+5. Why should we validate a SQL query even when it executes without errors?
+= It is very important that we double check the query before finalising to the conclusion because we need to check if we have understand the business question, and check for aggregation calculation , check if the source we are using is accurate while also seeing if the join we have used is giving as the result we want , finallu check for group by and the condition we used. 
+
+Hands-on task — Analyse your existing E-commerce project (30 minutes)
+Reuse an existing project
+Open your existing E-commerce Sales Dashboard workbook.
+
+You previously organised it into:
+- Working Sheet
+- Pivot Table
+- Dashboard
+Your columns include:
+
+Order date, Year, Month, Product Name, Category, Region, Quantity, Sales, Profit, Profit Margin
+Business scenario
+Imagine youre presenting your sales performance to a manager.
+
+They want to understand which categories and regions contribute most to business performance.
+Your task
+Create two PivotTables.
+
+PivotTable 1 — Category performance
+Field	Placement
+Category	Rows
+Sales	Values (Sum)
+Profit	Values (Sum)
+Quantity	Values (Sum)
+
+output:
+Category	  Sum of Sales	Sum of Profit	Sum of Quantity
+Accessories	4247591	      736084.74	    6917
+Electronics	5326074	      923185.59	    8610
+Office	    1094216	      185394.88	    1734
+Grand Total	10667881	    1844665.21	  17261
+
+Observations:
+Electronics has Highest sales, Highest profit and Highest quantity sold.
+Accessories comes second across all three metrics.
+Office has the lowest sales, profit and quantity.
+
+PivotTable 2 — Regional performance
+Field	Placement
+Region	Rows
+Sales	Values (Sum)
+Profit	Values (Sum)
+
+output:
+Region	Sum of Sales	Sum of Profit
+East	  2675110	      464888.46
+North	  2488773	      426314.75
+South	  2659548	      458103.27
+West	  2844450	      495358.73
+Grand Total	10667881	1844665.21
+
+Observations:
+West has the highest sales and profit.
+North has the lowest sales and profit.
+East and South have relatively similar performance.
+
+Then calculate these three KPIs:
+1. Total sales.
+2. Total profit.
+3. Overall profit margin.
+
+KPI cards:
+Total sales   Total Profit  Overall profit margin
+10667881	    1844665.21	  17.29%
+
+"How would you use Excel to analyse sales performance across different product categories and regions?"
+= I would use PIVOT TABLE in Excel to analyse sales performance across different product categories and regions. PIVOT TABLE is used to summarize large dataset into meaningful result. Suppose i can find which product category is performing better in which region of the country by finding their total sales and profit and converting them to appropriate charts or graphs to make understanding data better. Then the charts and graphs can be arranged in a way to make a dashboard that the business people can use to make the business grow.
+
+"I would first inspect and clean the dataset to ensure the information is accurate.
+Then I would use Excel PivotTables to summarise sales, profit and quantity across different product categories and regions.
+I would calculate important KPIs such as total sales, total profit and overall profit margin.
+After identifying the best- and worst-performing categories and regions, I would use appropriate charts to communicate the findings through an interactive dashboard.
+Finally, I would investigate the reasons behind the performance differences and suggest areas where the business could improve."

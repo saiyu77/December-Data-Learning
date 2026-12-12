@@ -1,0 +1,5 @@
+1. What's the difference between COUNT(*) and COUNT(amount)?
+2. What does COALESCE() do?
+3. Why can JOIN duplication inflate SUM(amount)?
+4. What is the difference between GROUP BY and a window function?
+5. Why should you calculate overall profit margin using total profit divided by total sales instead of simply summing row-level profit margins?

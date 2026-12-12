@@ -1,0 +1,70 @@
+1. Why can a LEFT JOIN create duplicate transaction totals?
+= LEFT JOIN joins the left table and the matching rows from the right table , when one transaction matches two records in another record when joining , that transaction appear twice.
+  
+2. What is the difference between COUNT(*) and COUNT(amount)?
+  = COUNT(*) counts all rows including the null values while COUNT(amount) counts rows where amount is not null.
+  
+3. How do you calculate overall profit margin?
+  = We take total profit and divide it by total sales then multiply them by 100% to get the overall profit margin
+    Overall Profit Margin =Total Profit / Total Sales * 100%
+  
+4. What's the difference between SUMIF and SUMIFS?
+  = SUMIF() calculates the sum of value with one condition while SUMIF() calculates the sum on multiple condition for the value.
+  
+5. Why should you validate your PivotTable totals against the original dataset?
+  = PivotTables totals should be validated against the original dataset because the dataset may not be cleaned and sometimes it may miss the range it want to calculate. We also need to check for thr calculated field if its actually doing the SUM.
+
+Hands-on task — Merchant transaction validation
+Attempt independently
+Today we'll use a synthetic fintech dataset, not your employer's actual records.
+
+Imagine the analytics team gives you two Excel tables.
+
+Sheet 1: Merchants
+Merchant ID	Merchant Name    	Bank
+101	        ABC Store	        Nabil
+102	        XYZ Mart	        Global IME
+103	        City Shop	        NIC Asia
+104	        Green Mart	      Nabil
+
+Sheet 2: Transactions
+Transaction ID	Merchant ID	Status	Amount
+501	            101	        SUCCESS	500
+502	            102	        SUCCESS	800
+503	            101	        FAILED	200
+504	            103	        SUCCESS	400
+505	            104	        SUCCESS	600
+506	            105	        SUCCESS	300
+507	            102	        FAILED	100
+508	            101	        SUCCESS	700
+
+Business question
+The analytics team wants to prepare a merchant-level report.
+
+Your report must contain:
+- Merchant ID
+- Merchant Name
+- Bank
+- Successful Transaction Count
+- Successful Transaction Amount
+
+Merchant ID	Merchant Name	Bank	Successful Transaction Count	Successful Transaction Amount
+101	ABC Store	Nabil	2	1200
+102	XYZ Mart	Global IME	1	800
+103	City Shop	NIC Asia	1	400
+104	Green Mart	Nabil	1	600
+105	--	--	1	300
+
+Successful Transaction Count: =COUNTIFS(Transactions!B2:B9, 101, Transactions!C2:C9, "SUCCESS")
+Successful Transaction Amount: =SUMIFS(Transactions!D2:D9,Transactions!C2:C9,"SUCCESS",Transactions!B2:B9,101)
+
+"You receive two Excel files containing merchant details and transaction records. How would you combine them and identify missing or incorrect records?"
+= I will use combine the excel file using power query and using xlookup to match the merchant records using merchant_id. In the next step , i would check whether
+  every transaction Merchant ID is present in the merchant table then we check for missing values (merchant_name, bank_details, transaction_amount) and also duplicates
+  values and investigate them , lastly compare the total count and total amount after combining the dataset.
+
+  1. Combine: Use XLOOKUP or Power Query to match merchant records using Merchant ID.
+2. Validate: Check whether every transaction Merchant ID exists in the merchant table.
+3. Check duplicates: Identify repeated transaction IDs and investigate them.
+4. Check missing values: Look for missing merchant names, bank details and transaction amounts.
+5. Reconcile: Compare transaction counts and total amounts before and after combining the datasets.

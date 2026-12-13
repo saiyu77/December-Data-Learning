@@ -1,0 +1,43 @@
+1. Why should we calculate overall profit margin using total profit divided by total sales instead of taking the average of individual profit margins?
+2. What is the difference between SUMIF and SUMIFS?
+3. If a PivotTable shows 950 merchants from 1,000 transactions, does that automatically mean 50 transactions are missing? Explain.
+4. What can happen if a JOIN creates multiple matches for one transaction?
+5. Which Excel feature would you use to compare sales across different product categories?
+
+Open your existing workbook with the Working Sheet, Pivot Table, and Dashboard sheets.
+Task A — Understand order values
+In your Working Sheet, calculate:
+- Average sales per row.
+- Median sales per row.
+- Minimum sales.
+- Maximum sales.
+Use Excel formulas rather than calculating manually.
+Task B — Investigate the difference
+Compare your mean and median.
+
+Write down:
+1. Which is higher?
+2. Is the difference small or large?
+3. What might explain the difference?
+4. Would you use the mean or median to describe a typical order? Why?
+Do not assume that a difference automatically means an error.
+Task C — Add one useful business insight
+Look at your existing category and regional PivotTables.
+
+Write one insight using this structure:
+
+Observation → Interpretation → Business question
+
+Example structure:
+- Observation: A particular category has the highest sales.
+- Interpretation: It contributes substantially to revenue.
+- Business question: Is it also generating the highest profit margin?
+
+Task D — Check your analysis
+Make sure:
+- Your calculations use the correct sales column.
+- Your formulas cover all data rows.
+- Your PivotTable totals agree with your source data.
+- Your conclusions are supported by actual numbers.
+
+A business manager tells you that Electronics is the best-performing category because it has the highest sales. Do you agree? How would you investigate this claim?

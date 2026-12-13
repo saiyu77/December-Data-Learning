@@ -3,3 +3,54 @@
 3. Why can JOIN duplication inflate SUM(amount)?
 4. What is the difference between GROUP BY and a window function?
 5. Why should you calculate overall profit margin using total profit divided by total sales instead of simply summing row-level profit margins?
+
+3. Hands-on task — Upgrade your E-commerce Dashboard (30 minutes)
+Existing project only
+Open your existing workbook and go to the Dashboard sheet.
+
+You already have these confirmed figures:
+KPI	Value
+Total sales	10,667,881
+Total profit	1,844,665.21
+Profit margin	17.29%
+
+Your category results:
+Category	Sales
+Accessories	4,247,591
+Electronics	5,326,074
+Office	1,094,216
+
+Your regional results:
+Region	Sales
+East	2,675,110
+North	2,488,773
+South	2,659,548
+West	2,844,450
+
+Your dashboard assignment
+Task 1 — KPI section (5 minutes)
+
+Place three KPI cards at the top:
+- Total Sales
+- Total Profit
+- Overall Profit Margin
+Task 2 — Category chart (7 minutes)
+
+Create a horizontal bar chart showing sales by category.
+
+Task 3 — Regional chart (7 minutes)
+
+Create a chart comparing sales by region.
+
+Task 4 — Monthly trend (6 minutes)
+
+Using your existing PivotTable data, create a line chart showing sales across months.
+
+Task 5 — Formatting (5 minutes)
+- Use a consistent font.
+- Keep the background simple.
+- Add meaningful chart titles.
+- Format sales and profit as numbers with separators.
+- Format profit margin as a percentage.
+
+"What insights can you derive from this dashboard, and how would you communicate them to the business team?"

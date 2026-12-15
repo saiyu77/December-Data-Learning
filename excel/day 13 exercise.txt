@@ -1,8 +1,17 @@
 1. Why should we calculate overall profit margin using total profit divided by total sales instead of taking the average of individual profit margins?
+= = We should use SUM(total_profit) / SUM(total_sales) instead of SUM(profit_margin) or SUM(total_profit/total_sales) because using the rather is mathematically incorrect and profit margin should not be added but instead they should be divided. 
+
 2. What is the difference between SUMIF and SUMIFS?
+= SUMIF() calculates sum with only one condition while SUMIFS() calculates sums with multiple conditions.
+
 3. If a PivotTable shows 950 merchants from 1,000 transactions, does that automatically mean 50 transactions are missing? Explain.
+= If a pivottable shows 950 merchants from 1000 transactions, then 50 transactions can not be assumed that it is missing because those merchant could have done more than one transaction and it may have stayed with the merchant as group.
+
 4. What can happen if a JOIN creates multiple matches for one transaction?
+= If a JOIN created multiple matches for one transaction then while doing aggregation function and group by the result will not be accurate.
+
 5. Which Excel feature would you use to compare sales across different product categories?
+= To compare sales across different product categories, first I would create pivot table to see the total sales in table/ number format and then make a chart/graph to see them visually to make comparison easier.
 
 Open your existing workbook with the Working Sheet, Pivot Table, and Dashboard sheets.
 Task A — Understand order values

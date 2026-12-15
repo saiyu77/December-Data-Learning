@@ -1,0 +1,53 @@
+1. What's the difference between a Python list and a pandas DataFrame?
+2. What does df.head() do?
+3. How would you check the number of rows and columns in a DataFrame?
+4. What's the difference between isnull() and dropna()?
+5. Why might you use groupby() in pandas?
+
+3. Thirty-minute hands-on task
+Dataset: Fintech transactions
+Create a file called day15_transactions.csv with this data:
+txn_id	merchant_id	status	amount
+801	101	SUCCESS	500
+802	101	FAILED	200
+803	102	SUCCESS	800
+804	102	SUCCESS	NULL
+805	103	FAILED	400
+806	103	SUCCESS	600
+807	101	SUCCESS	300
+808	104	SUCCESS	700
+808	104	SUCCESS	700
+You can create the CSV in Excel and save it, or construct the DataFrame directly in Python.
+Your challenge
+Open your VS Code Python environment or Jupyter Notebook.
+
+Complete these five tasks:
+
+Task A — Load and inspect
+- Load the CSV into a DataFrame.
+- Display the first five rows.
+- Find the number of rows and columns.
+- Check the data types.
+Task B — Data quality
+
+Find:
+- Total duplicate rows.
+- Missing values in each column.
+- Whether txn_id contains duplicate IDs.
+Task C — Filter
+
+Create a separate DataFrame containing only successful transactions.
+
+Task D — Merchant analysis
+
+Calculate the following for each merchant:
+- Total successful transactions.
+- Total successful transaction amount.
+- Average successful transaction amount.
+Task E — Explain
+
+Write two observations based on your results.
+
+For example, your observations could describe which merchant generated the highest successful transaction amount or whether missing values affected your average.
+
+"Suppose you receive a transaction dataset containing duplicate transaction IDs and missing transaction amounts. How would you clean and validate the data before calculating total transaction value?"

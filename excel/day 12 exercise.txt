@@ -1,8 +1,17 @@
 1. What's the difference between COUNT(*) and COUNT(amount)?
+= COUNT(*) counts all rows including the null values while COUNT(amount) counts rows with non-null values from amount column.
+
 2. What does COALESCE() do?
+= COALESCE() returns the first non-null value. Suppose we have COALESCE(amount,0) , so we get amount as null then it returns 0.
+
 3. Why can JOIN duplication inflate SUM(amount)?
+= JOIN duplication can include the rows from both table and using SUM(amount) calculate even the duplicates ones so the amount increases.
+
 4. What is the difference between GROUP BY and a window function?
+= GROUP BY groups the rows into summary rows while window function calculate related rows while keeping the original rows intact.
+
 5. Why should you calculate overall profit margin using total profit divided by total sales instead of simply summing row-level profit margins?
+= We should use SUM(total_profit) / SUM(total_sales) instead of SUM(profit_margin) or SUM(total_profit/total_sales) because using the rather is mathematically incorrect and profit margin should not be added but instead they should be divided. 
 
 3. Hands-on task — Upgrade your E-commerce Dashboard (30 minutes)
 Existing project only
@@ -54,3 +63,12 @@ Task 5 — Formatting (5 minutes)
 - Format profit margin as a percentage.
 
 "What insights can you derive from this dashboard, and how would you communicate them to the business team?"
+= In Overall, looking at the dashboard we can see that, the kpi explains the total sum of sales in rupees and also the total profit with profit margin. The bar chart clearly demonstrate that the dominating category is electronics crossing 500k, closely followed by accessories with above 400k and office at the least at around 100k total sales. Moving on to regions, the pie charts shows us that all the regions equally contribute to the total sales and lastly the montly sales illustrate that in the first six months the total sales fluctuate up and down while May reaching the peak at above 100k while the last six months the total sales remain stale.
+
+A stronger version of your business explanation
+Here's how I'd communicate your findings to a business team:
+- Overall performance: The business generated 10.67 million in sales and 1.84 million in profit, with an overall profit margin of 17.29%.
+- Category performance: Electronics leads with 5.33 million in sales, followed by Accessories at 4.25 million. Office has the lowest sales at 1.09 million.
+- Regional performance: West has the highest sales at 2.84 million, while North has the lowest at 2.49 million. Regional sales are relatively evenly distributed.
+- Monthly performance: May records the highest monthly sales at approximately 1.03 million, while February records the lowest at approximately 702,414.
+- Further investigation: We should examine why February sales are lower and whether Electronics also leads in profit margin, not just revenue.

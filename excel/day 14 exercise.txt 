@@ -1,5 +1,0 @@
-What's the difference between COUNT(*) and COUNT(amount)?
-Why might SUM(amount) return a smaller total than expected?
-What's the difference between WHERE and HAVING?
-Why should you check for duplicate IDs before using a lookup or JOIN?
-When filtering timestamps for an entire month, why is >= start_date AND < next_month a reliable approach?

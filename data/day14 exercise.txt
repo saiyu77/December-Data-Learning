@@ -1,0 +1,71 @@
+What's the difference between COUNT(*) and COUNT(amount)?
+= COUNT(*) counts all rows including null values while COUNT(amount) counts all rows in the amount column but not the null values.
+  
+Why might SUM(amount) return a smaller total than expected?
+= SUM(amount) might return a smaller total than expected because SUM(amounts) calculates the total amount in the column but it doesnt count the null values.
+  
+What's the difference between WHERE and HAVING?
+= The difference between them is WHERE work on individual condition before grouping while HAVING works on grouped value with aggregation.
+  
+Why should you check for duplicate IDs before using a lookup or JOIN?
+= We should check for duplicate IDs before using a lookup and JOIN because lookup only returns the first value it find and JOIN joins the table with the duplicate value which can cause the aggregation result to be inaccurate.
+  
+When filtering timestamps for an entire month, why is >= start_date AND < next_month a reliable approach?
+= When filtering timestamps for an entire month, we use >= start_date as a start-inclusive because we want to include the date we start counting while we use < next_month as end-exclusive so that we will not include that date in our table.
+  
+
+Use this synthetic PostgreSQL dataset. You can create it in your practice database.
+Dataset: december_transactions
+txn_id	merchant_id	txn_date	status	amount
+701	101	2026-12-01	SUCCESS	500
+702	101	2026-12-03	FAILED	200
+703	101	2026-12-08	SUCCESS	300
+704	102	2026-12-05	SUCCESS	800
+705	102	2026-12-12	SUCCESS	NULL
+706	103	2026-12-15	FAILED	400
+707	103	2026-12-20	SUCCESS	600
+708	101	2027-01-02	SUCCESS	900
+Business request
+The finance team wants a December report containing:
+- Merchant ID
+- Number of successful transactions
+- Total successful transaction amount
+Only December 2026 transactions should be included.
+Your task
+Before writing SQL, write your query plan in plain English:
+1. What is the output grain?
+2. Which table will you use?
+3. What filters do you need?
+4. Which aggregate functions will you need?
+5. Which column should you group by?
+
+CREATE TABLE december_transactions (
+    txn_id INT PRIMARY KEY,
+    merchant_id INT NOT NULL,
+    txn_date DATE NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    amount DECIMAL(10, 2) NULL
+);
+
+INSERT INTO december_transactions (txn_id, merchant_id, txn_date, status, amount) VALUES
+(701, 101, '2026-12-01', 'SUCCESS', 500.00),
+(702, 101, '2026-12-03', 'FAILED', 200.00),
+(703, 101, '2026-12-08', 'SUCCESS', 300.00),
+(704, 102, '2026-12-05', 'SUCCESS', 800.00),
+(705, 102, '2026-12-12', 'SUCCESS', NULL),
+(706, 103, '2026-12-15', 'FAILED', 400.00),
+(707, 103, '2026-12-20', 'SUCCESS', 600.00),
+(708, 101, '2027-01-02', 'SUCCESS', 900.00);
+
+SELECT merchant_id, COUNT(*), SUM(amount) FROM december_transactions
+WHERE status = 'SUCCESS' and date_trunc('month',txn_date)= '2026-12-01' (or txn_date >= DATE '2026-12-01'
+AND txn_date < DATE '2027-01-01')
+GROUP BY merchant_id;
+
+"You wrote a query to calculate successful transaction counts and total transaction amounts per merchant. How would you ensure your result is accurate?"
+= I would check the following things to ensure my work is accurate:
+1. Understand the business question properly and ensure all the requirement has been fulfilled 
+2. Check if I have used the condition on WHERE to correct status and date
+3. Check if the grouping on merchant have been done
+4. Look out for null values and duplicates 
+5. Lastly, compare the result with the source table and mentally calculate them to ensure they are correct.

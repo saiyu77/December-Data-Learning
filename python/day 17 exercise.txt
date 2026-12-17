@@ -1,0 +1,69 @@
+1. What's the difference between count() and size() in pandas groupby?
+2. What does drop_duplicates() do?
+3. Why shouldn't every missing transaction amount automatically become zero?
+4. What's the difference between SQL LEFT JOIN and INNER JOIN?
+5. Why can a duplicate merchant ID in a master table cause a transaction total to increase after a JOIN?
+
+Synthetic dataset
+Create two DataFrames in your existing Python practice environment.
+
+Transactions
+txn_id	merchant_id	status	amount
+901	101	SUCCESS	500
+902	101	FAILED	200
+903	102	SUCCESS	800
+904	103	SUCCESS	400
+905	104	SUCCESS	600
+906	101	SUCCESS	300
+Merchants
+merchant_id	merchant_name	bank
+101	ABC Store	Nabil
+102	XYZ Mart	Global IME
+103	City Shop	NIC Asia
+Your assignment
+Task A — Create the DataFrames
+
+Create both datasets using pandas.
+
+Task B — Merge
+
+Perform a LEFT merge using merchant_id.
+
+Keep all transaction records, even when no matching merchant exists.
+
+Task C — Filter
+
+Create a separate DataFrame containing only successful transactions.
+
+Task D — Aggregate
+
+Produce a merchant-level report containing:
+- Merchant ID
+- Merchant name
+- Bank
+- Successful transaction count
+- Successful transaction amount
+Task E — Validate
+
+Answer these questions:
+1. How many transaction rows were there before merging?
+2. How many rows were there after merging?
+3. Which merchant ID has no matching merchant record?
+4. Did the total successful transaction amount change after merging?
+5. What would happen if merchant 101 appeared twice in the merchant master?
+Query-planning habit
+Before coding, write these five decisions:
+1. Output grain: What should one row represent?
+2. Source data: Which DataFrames are needed?
+3. Join: Which key connects them?
+4. Filters: Which transactions should be included?
+5. Aggregation: Which values should be counted and summed?
+Independence rule: Write your first attempt without AI-generated code. You can use your notes and Python documentation. If you get an error, try to explain what caused it before requesting help.
+
+I will check your attempt before revealing the expected output.
+
+"After merging transaction data with merchant master data, you notice that the total transaction amount has increased. What could have caused this, and how would you investigate it?"
+
+Try answering in 4–6 sentences.
+
+Think about duplicate keys, one-to-many relationships, row counts and reconciliation.

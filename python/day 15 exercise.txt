@@ -1,8 +1,17 @@
 1. What's the difference between a Python list and a pandas DataFrame?
+= Python list is one-dimension with one row and many column while pandas dataframe is a two-dimension with one or more rows and columns.
+
 2. What does df.head() do?
+= df.head() is used to display the first 5 rows from the dataset.
+
 3. How would you check the number of rows and columns in a DataFrame?
+= We used df.shape to show the number of rows and columns in a DataFrame.
+
 4. What's the difference between isnull() and dropna()?
+= isnull() is used to check if there are any null in the dataset while dropna() is used to drop the null values from the dataset.
+
 5. Why might you use groupby() in pandas?
+= groupby() is used to group any data to show its summarize value. Eg: if there are multiple merchant_id and we want to see the total amount of each merchant then we use groupby().
 
 3. Thirty-minute hands-on task
 Dataset: Fintech transactions
@@ -51,3 +60,4 @@ Write two observations based on your results.
 For example, your observations could describe which merchant generated the highest successful transaction amount or whether missing values affected your average.
 
 "Suppose you receive a transaction dataset containing duplicate transaction IDs and missing transaction amounts. How would you clean and validate the data before calculating total transaction value?"
+= If I receive a transaction dataset with duplicate transaction IDs and missing transaction amounts then it is a necessary to check for them using df.isnull() and df.dupliacted(). If they exist then we need to ask why they are missing ,remove a missing amount is not a good idea without knowing the case while removing the duplicates should be fine unless it was done by mistake as they can hinder with the calculation.

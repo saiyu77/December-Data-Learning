@@ -1,0 +1,56 @@
+1. What's the difference between merge() and groupby() in pandas?
+2. Why should you check duplicate keys before merging two DataFrames?
+3. What does pd.to_datetime() do?
+4. What's the difference between filtering rows and grouping rows?
+5. Why might a monthly report show incorrect results if dates are stored as strings rather than datetime values?
+
+Dataset: Monthly fintech transactions
+Create a DataFrame using these synthetic records.
+txn_id	merchant_id	txn_date	status	amount
+1001	101	2026-11-28	SUCCESS	400
+1002	101	2026-12-01	SUCCESS	500
+1003	102	2026-12-02	FAILED	200
+1004	102	2026-12-05	SUCCESS	800
+1005	103	2026-12-15	SUCCESS	300
+1006	103	2026-12-20	SUCCESS	600
+1007	101	2027-01-02	SUCCESS	900
+1008	102	2027-01-10	FAILED	150
+Task A — Inspect and convert
+- Create the DataFrame.
+- Convert txn_date into datetime.
+- Display its data type.
+- Extract the year and month.
+Task B — Filter December 2026
+Create a separate DataFrame containing only transactions from December 2026.
+
+Don't accidentally include November or January.
+Task C — Analyse successful transactions
+Filter the December data to successful transactions only.
+
+Calculate:
+- Total successful transactions.
+- Total successful transaction amount.
+- Average successful transaction amount.
+Task D — Monthly merchant report
+Group the successful December transactions by merchant_id.
+
+Calculate the transaction count and total transaction amount for each merchant.
+Task E — Explain
+Write two observations:
+1. Which merchant generated the highest successful transaction amount in December?
+2. Why should January transactions not be included in the December report?
+Independence rule: Write your code before asking AI for help. If you encounter an error, first identify which step might have caused it.
+
+I will check your results and give you the expected output and hints after you submit your attempt.
+4. Ten-minute interview drill
+Question:
+
+"Your monthly transaction report shows unusually high transaction values in January. How would you investigate whether this is a genuine increase or a data-processing issue?"
+
+Think about:
+- Date conversion and date boundaries.
+- Duplicate transactions.
+- Status filters.
+- Missing values.
+- Comparison with the previous month.
+- Source-to-report reconciliation.

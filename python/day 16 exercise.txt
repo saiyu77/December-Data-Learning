@@ -1,1 +1,55 @@
+1. What's the difference between df.shape and df.info()?
+2. What does df.duplicated().sum() tell you?
+3. How do you filter a DataFrame to keep only successful transactions?
+4. What does groupby("merchant_id") do?
+5. Why shouldn't you automatically replace every missing transaction amount with zero?
 
+Dataset: Reuse Day 15 transactions
+Use these records:
+txn_id	merchant_id	status	amount
+801	101	SUCCESS	500
+802	101	FAILED	200
+803	102	SUCCESS	800
+804	102	SUCCESS	NULL
+805	103	FAILED	400
+806	103	SUCCESS	600
+807	101	SUCCESS	300
+808	104	SUCCESS	700
+808	104	SUCCESS	700
+Your assignment
+Task A — Inspect
+
+Find the total rows, duplicate rows, missing amounts and unique merchant IDs.
+
+Task B — Investigate duplicates
+
+Check whether transaction ID 808 is an exact duplicate.
+
+Write down what you would investigate before removing it.
+
+Task C — Clean
+
+Create a cleaned DataFrame that removes exact duplicate records.
+
+Keep the original DataFrame unchanged.
+
+Task D — Filter and aggregate
+
+Create a successful-transactions DataFrame and calculate, for each merchant:
+- Transaction row count.
+- Number of non-null amounts.
+- Total amount.
+- Average amount.
+Task E — Explain
+
+Write two observations about the merchant-level results.
+
+Also explain why the transaction count and non-null amount count might differ.
+
+"Suppose your pandas report shows 10,000 successful transactions, but only 9,850 non-null transaction amounts. What would you investigate before reporting total transaction value?"
+
+Try to explain:
+- Why the two counts differ.
+- Whether missing amounts should be treated as zero.
+- How you would communicate the limitation.
+- What validation you would perform.

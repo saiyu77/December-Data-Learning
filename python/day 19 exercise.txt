@@ -1,0 +1,76 @@
+1. What's the difference between df.duplicated() and df.drop_duplicates()?
+2. Why can groupby().count() give a different result from groupby().size()?
+3. What does a LEFT JOIN preserve?
+4. Why should we convert a date column using pd.to_datetime() before doing date analysis?
+5. What problem can occur when the right-hand DataFrame contains duplicate IDs during a merge?
+
+Build a small merchant transaction report.
+
+Use this synthetic fintech dataset:
+
+import pandas as pd
+
+transactions = pd.DataFrame({
+    "txn_id": [1001, 1002, 1003, 1004, 1005,
+               1006, 1007, 1008, 1009, 1010],
+    "merchant_id": [101, 101, 102, 102, 103,
+                    103, 101, 104, 104, 105],
+    "status": ["SUCCESS", "FAILED", "SUCCESS", "SUCCESS",
+               "FAILED", "SUCCESS", "SUCCESS", "SUCCESS",
+               "SUCCESS", "SUCCESS"],
+    "txn_date": ["2026-12-01", "2026-12-03", "2026-12-05",
+                 "2026-12-10", "2026-12-12", "2026-12-15",
+                 "2027-01-02", "2026-12-20", "2026-12-20",
+                 "2026-12-25"],
+    "amount": [500, 200, 800, None, 400, 600, 300, 700, 700, 900]
+})
+
+merchants = pd.DataFrame({
+    "merchant_id": [101, 102, 103, 104, 104],
+    "merchant_name": ["ABC Store", "XYZ Mart", "City Shop",
+                      "Green Mart", "Green Mart"],
+    "bank": ["Nabil", "Global IME", "NIC Asia",
+             "Nabil", "Nabil"]
+})
+
+Your tasks
+Task A — Data inspection
+1. Display the first five rows.
+2. Check the number of rows and columns.
+3. Check missing values.
+4. Check duplicate transaction IDs.
+5. Convert txn_date into datetime format.
+Task B — Data cleaning and filtering
+1. Investigate the duplicate merchant IDs in the merchant table.
+2. Filter transactions between December 1 and December 31, 2026.
+3. Keep only SUCCESS transactions.
+4. Do not automatically remove missing amounts. Keep track of them.
+Task C — Merchant report
+
+Merge the filtered transactions with the merchant table and create a report containing:
+- merchant_id
+- merchant_name
+- bank
+- Successful transaction row count
+- Non-null amount count
+- Total transaction amount
+- Average transaction amount
+Task D — Validation
+
+Answer these questions using your results:
+1. Did the merge increase the number of transaction rows?
+2. Are there any unmatched merchant IDs?
+3. Are there duplicate merchant IDs in the merchant table?
+4. Why might the merge produce incorrect totals?
+5. What would you investigate before publishing this report?
+Important: The duplicate merchant ID in the merchant table is intentional. Your job is to detect and investigate it, not silently delete it.
+
+"You merged a transaction table with a merchant table and noticed that the number of rows increased. What could have caused this, and how would you fix it?"
+
+Write your answer in 3–5 sentences.
+
+Think about:
+- One-to-one versus one-to-many relationships.
+- Duplicate keys in the merchant table.
+- How duplicated rows can affect transaction totals.
+- Why checking row counts before and after merging matters.

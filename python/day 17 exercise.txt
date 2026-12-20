@@ -1,5 +1,5 @@
 1. What's the difference between count() and size() in pandas groupby?
-= The difference between between them in pandas groupby is that count() gives the number of rows without counting the null values while size() gives the count of all rows including the null values.
+= The difference between between them in pandas groupby is that count() non-null value in each column while size() gives the count rows in each groups including the null values.
 
 2. What does drop_duplicates() do?
 = drop_duplicates() removes the duplicates from the dataframe while keeping one.
@@ -60,19 +60,6 @@ Answer these questions:
 3. Which merchant ID has no matching merchant record?
 4. Did the total successful transaction amount change after merging?
 5. What would happen if merchant 101 appeared twice in the merchant master?
-Query-planning habit
-Before coding, write these five decisions:
-1. Output grain: What should one row represent?
-2. Source data: Which DataFrames are needed?
-3. Join: Which key connects them?
-4. Filters: Which transactions should be included?
-5. Aggregation: Which values should be counted and summed?
-Independence rule: Write your first attempt without AI-generated code. You can use your notes and Python documentation. If you get an error, try to explain what caused it before requesting help.
-
-I will check your attempt before revealing the expected output.
 
 "After merging transaction data with merchant master data, you notice that the total transaction amount has increased. What could have caused this, and how would you investigate it?"
-
-Try answering in 4–6 sentences.
-
-Think about duplicate keys, one-to-many relationships, row counts and reconciliation.
+= I would first check whether the merchant master table contains duplicate merchant IDs. A duplicate key could cause one transaction to match multiple merchant records, multiplying rows and increasing the total amount. I would compare row counts before and after the merge and check whether merchant IDs are unique in the master table. I would also compare transaction totals before and after the merge to identify where the increase occurred. Finally, I would investigate the duplicate records or relationship causing the row multiplication before reporting the result.

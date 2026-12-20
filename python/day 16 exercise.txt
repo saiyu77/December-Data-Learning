@@ -1,8 +1,17 @@
 1. What's the difference between df.shape and df.info()?
+= The difference between them is df.shape gives us the count of rows and columns in the dataframe while df.info() gives us information of the columns and its datatype.
+
 2. What does df.duplicated().sum() tell you?
+= df.dupliaced().sum() gives us the total number of duplicate rows in the dataframe.
+
 3. How do you filter a DataFrame to keep only successful transactions?
+= We use df[df["status"] == "SUCCESS"] where the inner df find the rows that matches the condition while outer df selects and returns the rows.
+
 4. What does groupby("merchant_id") do?
+= groupby("merchant_id") combines merchant_id into categories which can be used to analyze and aggregate.
+
 5. Why shouldn't you automatically replace every missing transaction amount with zero?
+= A missing transaction shold not be automatically replaced with zero. Zero means an actual value while missing is a value which is unknown or unavailable.
 
 Dataset: Reuse Day 15 transactions
 Use these records:
@@ -48,8 +57,12 @@ Also explain why the transaction count and non-null amount count might differ.
 
 "Suppose your pandas report shows 10,000 successful transactions, but only 9,850 non-null transaction amounts. What would you investigate before reporting total transaction value?"
 
-Try to explain:
-- Why the two counts differ.
-- Whether missing amounts should be treated as zero.
-- How you would communicate the limitation.
-- What validation you would perform.
+= I'm trying understand the situation like there are 10000 successful transaction and within that there are 9850 non-null transaction amount so the other 150 amount is said to be null which is not the same as zero. I would first see that if the 10000 are actually successful transaction or not , it could have been filter error or maybe group by used for merchant_id and that was the reason for low transaction amount 
+
+I'd investigate these things:
+1. Validate the filter: Are all 10,000 records genuinely marked SUCCESS?
+2. Check missing values: Which 150 transactions have missing amounts?
+3. Investigate the source: Were amounts missing in the original database, or did they become missing during data extraction or processing?
+4. Look for patterns: Are the missing amounts concentrated around particular merchants, dates, or transaction types?
+5. Check duplicates: Could duplicate records or incorrect transaction IDs be affecting the report?
+Your answer could be improved by mentioning that count() on the amount column excludes NULL values, whereas counting transaction IDs can still count those transactions.

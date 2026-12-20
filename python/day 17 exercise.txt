@@ -1,8 +1,17 @@
 1. What's the difference between count() and size() in pandas groupby?
+= The difference between between them in pandas groupby is that count() gives the number of rows without counting the null values while size() gives the count of all rows including the null values.
+
 2. What does drop_duplicates() do?
+= drop_duplicates() removes the duplicates from the dataframe while keeping one.
+
 3. Why shouldn't every missing transaction amount automatically become zero?
+= Not all missing transaction amount automatically becomes zero because zero is a value while missing is not a value , it means unknown or unavailable.
+
 4. What's the difference between SQL LEFT JOIN and INNER JOIN?
+= SQL LEFT JOIN returns all the rows from the left table and only matching records from right table while INNER JOIN only return matching records from both tables.
+
 5. Why can a duplicate merchant ID in a master table cause a transaction total to increase after a JOIN?
+= If there is a duplicate merchant ID in a master table, then it can cause the transaction total to increase after JOIN because each transactions for that merchant can match both master records that means two transaction rows can become four joined rows therefore the sum becomes incorrect.
 
 Synthetic dataset
 Create two DataFrames in your existing Python practice environment.

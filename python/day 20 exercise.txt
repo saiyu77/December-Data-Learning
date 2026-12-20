@@ -1,0 +1,55 @@
+1. What is the difference between merge() and groupby()?
+2. Why can a LEFT JOIN increase the number of rows?
+3. What does mean() do when a column contains missing values?
+4. How do you filter a DataFrame for successful transactions in December 2026?
+5. Why should you validate your data before creating a dashboard?
+
+import pandas as pd
+
+df = pd.DataFrame({
+    "txn_id": [201, 202, 203, 204, 205, 206,
+               207, 208, 209, 210, 211],
+    "merchant_id": [101, 101, 102, 102, 103,
+                    103, 101, 104, 104, 105, 105],
+    "status": ["SUCCESS", "FAILED", "SUCCESS", "SUCCESS",
+               "FAILED", "SUCCESS", "SUCCESS", "SUCCESS",
+               "SUCCESS", "SUCCESS", "FAILED"],
+    "txn_date": ["2026-12-01", "2026-12-02", "2026-12-05",
+                 "2026-12-08", "2026-12-10", "2026-12-15",
+                 "2027-01-02", "2026-12-20", "2026-12-22",
+                 "2026-12-25", "2026-12-28"],
+    "amount": [500, 200, 800, None, 400, 600,
+               300, 700, 900, 1000, 150]
+})
+
+Task A — Inspect
+- Display the first five rows.
+- Check dataset dimensions.
+- Check missing values.
+- Check duplicate transaction IDs.
+- Convert txn_date to datetime.
+Task B — Analyse
+Filter the dataset to include only:
+- December 2026 transactions.
+- Successful transactions.
+Then group by merchant_id and calculate:
+Metric	Meaning
+Total transactions	Number of transaction rows
+Valid amount count	Number of non-null amounts
+Total amount	Sum of valid amounts
+Average amount	Average of valid amounts
+Task C — Business interpretation
+Answer:
+1. Which merchant has the highest transaction count?
+2. Which merchant has the highest total transaction amount?
+3. Are those necessarily the same merchant?
+4. Does any merchant have a missing transaction amount?
+5. Why should January transactions not be included?
+Task D — Validate
+Check that:
+- The filtered dataset contains only December SUCCESS transactions.
+- Your grouped transaction counts add up to the filtered transaction row count.
+- Your total amount reconciles with the sum of valid amounts in the filtered dataset.
+Try independently before asking AI for code. You can use your previous notes and documentation.
+
+"Suppose your Python analysis shows that a merchant has 100 successful transactions, but only 92 transactions have valid amounts. Would you report the total amount immediately? Explain your approach."

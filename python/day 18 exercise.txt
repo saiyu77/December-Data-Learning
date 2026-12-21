@@ -1,8 +1,17 @@
 1. What's the difference between merge() and groupby() in pandas?
+= The difference between them is merge() is used to combine dataframes based on same column values while groupby() is used to split dataframe into groups based on column values to apply a function to each groups independently.
+
 2. Why should you check duplicate keys before merging two DataFrames?
+= We should check for duplicate keys before merging two dataframes because the merged dataframe would contain the duplicated values which while doing aggregation we get incorrect result.
+
 3. What does pd.to_datetime() do?
+= pd.to_datatime() is used to make pandas understand the values as dates and perform date-based operations.
+
 4. What's the difference between filtering rows and grouping rows?
+= Filtering rows means to keep only those rows which meets the specific conditions while grouping rows means to categorize rows to gets its summary value.
+
 5. Why might a monthly report show incorrect results if dates are stored as strings rather than datetime values?
+= There are various disadvantage when the dates are stored in strings instead of datatime values because string sorts values alphabetically not chronologically and also we can't do calculation on string values.
 
 Dataset: Monthly fintech transactions
 Create a DataFrame using these synthetic records.
@@ -39,18 +48,14 @@ Task E — Explain
 Write two observations:
 1. Which merchant generated the highest successful transaction amount in December?
 2. Why should January transactions not be included in the December report?
-Independence rule: Write your code before asking AI for help. If you encounter an error, first identify which step might have caused it.
-
-I will check your results and give you the expected output and hints after you submit your attempt.
 4. Ten-minute interview drill
 Question:
 
 "Your monthly transaction report shows unusually high transaction values in January. How would you investigate whether this is a genuine increase or a data-processing issue?"
-
-Think about:
-- Date conversion and date boundaries.
-- Duplicate transactions.
-- Status filters.
-- Missing values.
-- Comparison with the previous month.
-- Source-to-report reconciliation.
+= If the monthly transaction report for January shows a unusual high increase in transaction value then we should investigate various things:
+1. We should make sure that the date is correctly formatted and only the date for the month of Jan should be included.
+2. Check for duplicated transactions and missing transactions in the dataset and investigate it before removing it.
+3. The filtering in the status for SUCCESS should also be check cause we dont want to include the failed amount in the success_amount report.
+4. We should make sure that we are using the correct source and the ETL was done properly. Also checking the report with the previous month can help us find out the issue.
+5. Compare transaction counts and totals against the previous month and the same month in the previous year.
+6. Check whether a change in business activity, such as a new merchant or increased transaction volume, explains the increase.

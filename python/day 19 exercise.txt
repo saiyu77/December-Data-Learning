@@ -1,8 +1,17 @@
 1. What's the difference between df.duplicated() and df.drop_duplicates()?
+= The difference between them is df.duplicated() is used to find the number of duplicate value in the dataframe while df.drop_dupliactes() is used to remove those dupliactes from the dataframe keeping one of them.
+
 2. Why can groupby().count() give a different result from groupby().size()?
+= groupby().count() counts the rows for that category but not including the null values while groupby().size() counts both with null and non-null rows for that category.
+
 3. What does a LEFT JOIN preserve?
+= The LEFT JOIN returns all the rows from the left table and only the matching rows from the right table.
+
 4. Why should we convert a date column using pd.to_datetime() before doing date analysis?
+= We should convert a date column using pd.to_datetime() before doing date analysis because datetime values allow reliable chronological sorting, date filtering and date calculations.
+
 5. What problem can occur when the right-hand DataFrame contains duplicate IDs during a merge?
+= When the right-hand DataFrame contains duplicate IDS during the merge than the date from the left-hand multiplies which will give incorrect aggregation result.
 
 Build a small merchant transaction report.
 
@@ -66,11 +75,8 @@ Answer these questions using your results:
 Important: The duplicate merchant ID in the merchant table is intentional. Your job is to detect and investigate it, not silently delete it.
 
 "You merged a transaction table with a merchant table and noticed that the number of rows increased. What could have caused this, and how would you fix it?"
+= If the number of rows increased after merging then we should first investigate the merchant_table for the duplicated merchant , suppose if a merchant appear twice in the merchant table then joining them using the merchant_id with the transactions table, the duplicate merchant will double which mean two transaction rows becomes four joined rows so therefore the sum becomes incorrect. Also we need to check for count of rows and column before and after merge.
 
-Write your answer in 3–5 sentences.
+Polished interview answer
 
-Think about:
-- One-to-one versus one-to-many relationships.
-- Duplicate keys in the merchant table.
-- How duplicated rows can affect transaction totals.
-- Why checking row counts before and after merging matters.
+"If the number of rows increases after a merge, I would first check whether the joining key contains duplicate values in the right-hand table. For example, if a merchant ID appears twice in the merchant table, each matching transaction can be duplicated during the merge, resulting in inflated transaction counts and totals. I would investigate and resolve duplicate master records before merging, then use merge validation and compare row counts before and after the operation."

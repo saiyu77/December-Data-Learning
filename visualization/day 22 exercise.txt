@@ -1,0 +1,70 @@
+1. What is the difference between a KPI and a dimension?
+2. What is the difference between COUNT(*) and COUNT(amount)?
+3. Why can duplicate merchant IDs inflate transaction totals after a JOIN?
+4. What does a time-series dashboard panel show?
+5. What is the purpose of validating data before loading it into a reporting table?
+
+Scenario: Build a simple transaction ETL workflow
+Use this synthetic dataset in your existing Python practice environment.
+
+import pandas as pd
+
+raw_transactions = pd.DataFrame({
+    "txn_id": [501, 502, 503, 504, 504, 505, 506, 507],
+    "merchant_id": [101, 101, 102, 102, 102, 103, 103, 104],
+    "status": ["SUCCESS", "FAILED", "SUCCESS", "SUCCESS",
+               "SUCCESS", "FAILED", "SUCCESS", "SUCCESS"],
+    "amount": [500, 200, None, 700, 700, 300, 400, 600],
+    "txn_date": ["2026-12-01", "2026-12-01", "2026-12-02",
+                 "2026-12-03", "2026-12-03", "2026-12-04",
+                 "2026-12-05", "2026-12-05"]
+})
+
+Task A — Extract
+Inspect the raw dataset.
+
+Find:
+1. Total number of rows.
+2. Missing values in each column.
+3. Duplicate transaction IDs.
+4. Unique transaction statuses.
+Task B — Transform
+Create a separate cleaned DataFrame.
+
+Your requirements:
+- Convert txn_date into datetime.
+- Identify exact duplicate rows.
+- Investigate missing amounts.
+- Remove exact duplicate records from the cleaned copy.
+- Keep the original DataFrame unchanged.
+Don't replace missing amounts with zero.
+Task C — Prepare reporting data
+Create a separate DataFrame containing only successful transactions.
+
+Calculate:
+- Number of successful transaction records.
+- Number of non-null amounts.
+- Total successful transaction amount.
+- Average successful transaction amount.
+Task D — Load
+For today's exercise, loading means saving the prepared report as a CSV file.
+report.to_csv("merchant_report.csv", index=False)
+
+
+You can also inspect the resulting CSV in Excel.
+Task E — Validate
+Answer these questions:
+1. Did the cleaned dataset retain the original missing amount?
+2. Did removing the exact duplicate change the total transaction amount?
+3. How many successful transactions have available amounts?
+4. Why should the raw dataset remain unchanged?
+5. What would you do if a transaction ID appeared twice but the amounts were different?
+
+"Imagine a daily ETL pipeline runs successfully, but the Grafana dashboard shows lower transaction amounts than expected. How would you investigate?"
+
+Structure your answer around:
+1. Source data.
+2. Transformation logic.
+3. Missing or duplicated records.
+4. Loading process.
+5. Dashboard query and filters.

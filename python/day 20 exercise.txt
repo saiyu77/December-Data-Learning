@@ -1,8 +1,17 @@
 1. What is the difference between merge() and groupby()?
+= The difference between them is merge() is used to combine dataframes togther using a common column value while groupby() separates the column value into a category where aggregation can be performed.
+
 2. Why can a LEFT JOIN increase the number of rows?
+= LEFT JOIN can increase the number of rows when a table has a duplicates rows which when joined with another table with the duplicated key can produce more rows.
+
 3. What does mean() do when a column contains missing values?
+= When there is a missing values when calculating mean() then it ignores the null value and only use the remaining values.
+
 4. How do you filter a DataFrame for successful transactions in December 2026?
+= We use df[(df['txn_date'] >= '2026-12-01') & (df['txn_date'] < '2027-01-01')], in here we used start-inclusive and end_exclusive so the start of the december is included while January is not included only till the end of december.
+
 5. Why should you validate your data before creating a dashboard?
+= It is important to check data before creating a dashboard for duplicate, missing and inconsistent value. These type of date make the aggregation value incorrect and doesn't contribute to the business decisions.
 
 import pandas as pd
 
@@ -53,3 +62,4 @@ Check that:
 Try independently before asking AI for code. You can use your previous notes and documentation.
 
 "Suppose your Python analysis shows that a merchant has 100 successful transactions, but only 92 transactions have valid amounts. Would you report the total amount immediately? Explain your approach."
+= If my Python analysis shows that a merchant has 100 successful transactions, but only 92 has a valid amount, it is not suggested to report the total amount immediately because we should check if the merchant has duplicate recorded transactions and also validate why the values are missing or having null value. Only after seeing what really went wrong or was it the problem in the python code then I would prepare to check a report to show total amount.

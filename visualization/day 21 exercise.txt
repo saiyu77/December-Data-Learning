@@ -1,7 +1,10 @@
 1. What's the difference between a KPI and a dimension?
 2. Why should we validate transaction totals before displaying them in a dashboard?
 3. What is the difference between COUNT(*) and COUNT(amount) in SQL?
+= COUNT(*) gives the count of overall row including the null values while COUNT(amount) also count rows from amount column while ignoring the null values.
+
 4. What does a time-series chart help us understand?
+= Time
 5. What's the difference between a data source and a dashboard panel in Grafana?
 
 Your scenario

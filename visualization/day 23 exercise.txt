@@ -1,0 +1,76 @@
+1. What is the difference between ETL and ELT?
+2. What is the difference between a Grafana data source and a panel?
+3. Why should you use a LEFT JOIN instead of an INNER JOIN when unmatched transactions must be retained?
+4. What is the difference between a metric and a dimension?
+5. Why is it important to reconcile dashboard numbers against database results?
+
+Hands-on task — 30 minutes
+Main challenge
+ Build a SQL-powered transaction monitoring report.
+
+Use this synthetic PostgreSQL table:
+
+dashboard_transactions
+txn_id	merchant_id	status	amount	txn_date
+1001	101	SUCCESS	500	2026-12-01
+1002	101	FAILED	200	2026-12-01
+1003	102	SUCCESS	800	2026-12-02
+1004	102	SUCCESS	NULL	2026-12-02
+1005	103	FAILED	300	2026-12-03
+1006	103	SUCCESS	600	2026-12-03
+1007	101	SUCCESS	400	2026-12-04
+1008	104	SUCCESS	700	2026-12-04
+1009	104	FAILED	100	2026-12-05
+1010	105	SUCCESS	900	2026-12-05
+Task A — Plan your dashboard
+Design four panels:
+1. Total transaction count.
+2. Successful versus failed transaction count.
+3. Total successful transaction amount.
+4. Daily successful transaction trend.
+For each, identify the SQL metric and Grafana visualisation.
+Task B — SQL independence challenge
+Write a query to calculate the following for each merchant:
+- merchant_id
+- Total transaction count
+- Successful transaction count
+- Failed transaction count
+- Successful transaction amount
+- Number of successful transactions with non-null amounts
+Use CASE WHEN and aggregation.
+
+Your query planning sequence:
+Step	Think about
+1	What columns should appear in the output?
+2	What is the output grain?
+3	Do you need to filter by status in WHERE?
+4	How can CASE WHEN count different statuses?
+5	Which columns should be grouped?
+6	How will you validate the total?
+Do not ask AI to write the query before your first attempt. Start by writing the SELECT, then add the aggregates one by one.
+Task C — Dashboard interpretation
+Using the data, think about:
+1. Which merchant has the highest successful transaction count?
+2. Which merchant has the highest successful transaction amount?
+3. Why can the number of successful transactions differ from the number of available amounts?
+4. What happens if you use SUM(COALESCE(amount, 0)) instead of SUM(amount)? Does it change the total here?
+Task D — Grafana practice
+If your local Grafana environment is available:
+- Open your practice dashboard.
+- Review one existing panel.
+- Check its SQL query.
+- Confirm that its visualisation matches the returned data.
+- Check its units and title.
+
+"Your Grafana dashboard shows 1,000 successful transactions, but your PostgreSQL query returns 950. How would you investigate?"
+
+Structure your answer around:
+1. SQL filters and date ranges.
+2. Dashboard time range.
+3. Duplicate or missing records.
+4. Aggregation logic.
+5. Data refresh and source consistency.
+
+- Grafana PostgreSQL data source documentation — SQL queries, time series and alerting.
+- Grafana dashboard best practices — dashboard design and readability.
+- Grafana dashboards and transformations — how query results become visualisations.

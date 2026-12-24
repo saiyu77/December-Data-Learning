@@ -1,11 +1,17 @@
 1. What's the difference between a KPI and a dimension?
+= KPI gives us the important performance measurement to reach that goal while a dimension is an attribute used to group data.
+
 2. Why should we validate transaction totals before displaying them in a dashboard?
+= We should validate transaction total before displaying them in a dashboard because the transaction table may contain duplicate transaction_id and missing amount which needs to be investigated first.
+
 3. What is the difference between COUNT(*) and COUNT(amount) in SQL?
-= COUNT(*) gives the count of overall row including the null values while COUNT(amount) also count rows from amount column while ignoring the null values.
+= The difference between them is COUNT(*) counts the overall rows including the null values while COUNT(amount) counts the rows in the amount column but ignores the null values.
 
 4. What does a time-series chart help us understand?
-= Time
+= Time-series chart shows us the increasing or decreasing trend/lines in accordance to the time(day, month, quater or year).
+
 5. What's the difference between a data source and a dashboard panel in Grafana?
+= The data source is the connection we add in the Grafana which can we used to access data from various platform like postgresSQL and a dashboard panel in a dedicated place to show one of the many types of charts/graphs when the query is executed on it.
 
 Your scenario
 A fictional fintech company wants a transaction monitoring dashboard.
@@ -22,6 +28,7 @@ txn_id	merchant_id	bank	status	amount	txn_date
 1008	104	Nabil	SUCCESS	600	Dec 4
 1009	104	Nabil	SUCCESS	900	Dec 5
 1010	102	Global IME	FAILED	150	Dec 5
+
 Task A — Dashboard planning
 Design a dashboard with these five panels:
 - Total transactions
@@ -33,6 +40,7 @@ For each panel, identify:
 - The metric.
 - The dimension, if required.
 - The appropriate visualisation.
+
 Task B — SQL independence challenge
 Assume the dataset is stored in a PostgreSQL table named dashboard_transactions.
 
@@ -43,21 +51,25 @@ Write a SQL query that calculates the following for each bank:
 - Total successful transaction amount.
 Use CASE WHEN and GROUP BY.
 
-Your first attempt must be without AI-generated SQL.
+SELECT bank as bank_name, 
+COUNT(CASE WHEN status = 'SUCCESS' THEN 1 END) as success_count,
+COUNT(CASE WHEN status = 'FAILED' THEN 1 END) as failed_amount,
+SUM(CASE WHEN status = 'SUCCESS' THEN amount ELSE 0 END) as success_amount
+FROM grafana_txn
+GROUP BY bank_name;
 
-Follow this planning sequence:
-1. What columns do you need in the output?
-2. What is the output grain?
-3. Do you need a WHERE filter, or can you count both statuses with CASE?
-4. Which aggregate functions do you need?
-5. Which column belongs in GROUP BY?
-Write your query yourself before checking anything else.
+bank_name	success_count	failed_amount	success_amount
+Nabil	      4	              1	         2700.00
+Global IME	2	              1	         800.00
+NIC Asia	  1	              1	         400.00
+
 Task C — Data-quality investigation
 Answer:
 1. How many transactions have missing amounts?
 2. Should the missing amount be replaced with zero?
 3. Is there a difference between counting successful transactions and counting successful transactions with available amounts?
 4. What would happen if transaction 1004 were counted in the transaction total but excluded from the amount total?
+
 Task D — Grafana design
 If you have access to your local Grafana environment, open your existing practice dashboard and review:
 - Are the panel titles clear?
@@ -65,7 +77,7 @@ If you have access to your local Grafana environment, open your existing practic
 - Are the time filters useful?
 - Are failed and successful transactions distinguishable?
 - Does the dashboard communicate something useful without requiring someone to inspect the underlying SQL?
-If Grafana isn't running, sketch the dashboard layout in your notebook instead. No need to spend today's study hour troubleshooting software.
+
 4. Interview drill — 10 minutes
 Question:
 

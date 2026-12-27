@@ -1,0 +1,55 @@
+1. What is the difference between a CTE and a subquery?
+2. Why do we use HAVING after GROUP BY?
+3. What happens when a SUM() calculation encounters NULL?
+4. Why can duplicate transaction IDs affect a transaction report?
+5. What is the difference between COUNT(*) and COUNT(amount)?
+
+Use the fictional daily_transactions table from Day 24. If you don't have it, recreate the same sample data from that lesson.
+Business question
+A fintech reporting team wants to identify the highest-value successful transaction for each merchant during December 2026.
+
+Your output should contain:
+Column	Meaning
+txn_id	Transaction ID
+merchant_id	Merchant ID
+amount	Transaction amount
+transaction_rank	Rank within the merchant
+Step A — Plan the query
+Before writing SQL, answer:
+1. What does one output row represent?
+2. Which records should be included?
+3. Which column should define the partition?
+4. Which column should determine the ranking?
+5. Which function would you use to assign a unique row number?
+6. How will you select only the highest-ranked transaction?
+Step B — Write your query
+Your requirements:
+- Use SELECT.
+- Filter December 2026.
+- Include only successful transactions.
+- Use ROW_NUMBER().
+- Use PARTITION BY.
+- Use ORDER BY.
+- Use a CTE or subquery to filter the ranked results.
+One important consideration: The sample dataset has a duplicate transaction ID. Think about whether ranking should happen before or after duplicate investigation. Do not silently remove records.
+Step C — Validate your result
+Write down:
+- Does each merchant appear once in the final result?
+- Are all selected transactions successful?
+- Are all selected transactions within December?
+- What happens if two transactions have the same amount?
+- How would you make the ranking deterministic?
+Don't ask AI to generate the query yet. Even an incomplete attempt is useful.
+4. Interview drill — 10 minutes
+Question:
+
+What is the difference between ROW_NUMBER(), RANK() and DENSE_RANK()?
+
+Imagine an interviewer gives you a table containing merchant transactions and asks you to find the top three transactions for each merchant.
+
+Explain:
+1. Which function you would choose.
+2. Why you would choose it.
+3. How you would handle ties.
+4. How PARTITION BY helps.
+Try explaining this as if you're speaking to a technical interviewer, in 4–6 sentences.

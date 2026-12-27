@@ -1,0 +1,91 @@
+1. What is the difference between GROUP BY and PARTITION BY?
+2. Why would you use ROW_NUMBER() instead of RANK()?
+3. What happens if a JOIN key appears twice in the merchant table?
+4. What is the difference between INNER JOIN and LEFT JOIN?
+5. Why should you check the number of rows before and after a JOIN?
+
+  Use fictional data. Create two tables:
+
+CREATE TABLE practice_merchants (
+    merchant_id INT,
+    merchant_name VARCHAR(50),
+    bank VARCHAR(50)
+);
+
+INSERT INTO practice_merchants VALUES
+(101, 'Green Mart', 'Nabil'),
+(102, 'Fresh Store', 'Global IME'),
+(103, 'City Shop', 'NIC Asia'),
+(104, 'Daily Needs', 'Nabil'),
+(105, 'Quick Mart', 'Global IME');
+
+CREATE TABLE practice_transactions (
+    txn_id INT,
+    merchant_id INT,
+    status VARCHAR(20),
+    txn_date DATE,
+    amount NUMERIC(10,2)
+);
+
+INSERT INTO practice_transactions VALUES
+(501, 101, 'SUCCESS', '2026-12-20', 500),
+(502, 101, 'SUCCESS', '2026-12-21', 300),
+(503, 101, 'FAILED',  '2026-12-22', 200),
+(504, 102, 'SUCCESS', '2026-12-20', 800),
+(505, 102, 'SUCCESS', '2026-12-22', 400),
+(506, 103, 'FAILED',  '2026-12-23', 250),
+(507, 103, 'SUCCESS', '2026-12-24', 600),
+(508, 104, 'SUCCESS', '2026-12-24', NULL),
+(509, 105, 'SUCCESS', '2026-12-25', 900);
+
+Your business task
+Create a merchant performance report for December 2026.
+
+Your final report should contain:
+Column	Meaning
+merchant_id	Merchant ID
+merchant_name	Merchant name
+bank	Bank
+successful_txns	Successful transaction count
+successful_amount	Successful transaction amount
+merchant_rank	Rank by successful amount
+Before coding: complete your query plan
+Question	Your decision
+What does one output row represent?	?
+Which table should be filtered first?	?
+Which date condition should be used?	?
+Which table needs aggregation?	?
+Which column should be used for the JOIN?	?
+Which JOIN should be used, and why?	?
+Which window function should rank merchants?	?
+Coding requirements
+Write your query using:
+- A CTE.
+- WHERE.
+- GROUP BY.
+- SUM() and COUNT().
+- A JOIN.
+- DENSE_RANK() or RANK().
+Important: Think about merchants with no successful transactions and transactions with NULL amounts. Decide how your reporting logic should handle them.
+
+Do not remove records or invent values to make the result look cleaner.
+Validate your query
+After writing it, check:
+- Are merchant IDs unique in the final output?
+- Did the JOIN increase the number of merchant records?
+- Are only December successful transactions included?
+- Is the ranking based on the correct metric?
+- How are missing amounts represented?
+Try it yourself before requesting hints or expected results.
+4. Interview drill — 10 minutes
+Question:
+
+You are asked to create a merchant performance report. After joining transaction and merchant tables, the total transaction amount doubles.
+
+How would you investigate and fix this?
+
+Explain in 4–6 sentences. Include:
+- Duplicate keys.
+- JOIN cardinality.
+- Aggregation level.
+- Validation before and after the JOIN.

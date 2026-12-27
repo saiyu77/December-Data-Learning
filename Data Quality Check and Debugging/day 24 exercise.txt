@@ -1,0 +1,76 @@
+1. What is the difference between COUNT(amount) and COUNT(*)?
+2. Why can a LEFT JOIN preserve unmatched records but a later groupby() still drop them in pandas?
+3. What are the three main stages of ETL?
+4. Why should you validate data before displaying it on a dashboard?
+
+Today's exercise uses fictional fintech data. You can run it in PostgreSQL.
+Step A — Create your practice table
+
+CREATE TABLE daily_transactions (
+    txn_id INT,
+    merchant_id INT,
+    status VARCHAR(20),
+    txn_date DATE,
+    amount NUMERIC(10,2)
+);
+
+INSERT INTO daily_transactions
+VALUES
+(301, 101, 'SUCCESS', '2026-12-23', 500),
+(302, 101, 'FAILED',  '2026-12-23', 200),
+(303, 102, 'SUCCESS', '2026-12-23', 800),
+(304, 102, 'SUCCESS', '2026-12-23', NULL),
+(305, 103, 'SUCCESS', '2026-12-24', 600),
+(306, 103, 'FAILED',  '2026-12-24', 300),
+(307, 104, 'SUCCESS', '2026-12-24', 700),
+(307, 104, 'SUCCESS', '2026-12-24', 700),
+(308, 105, 'PENDING', '2026-12-24', -100),
+(309, 106, 'SUCCESS', '2026-12-24', 900);
+
+Step B — Plan your query before writing it
+Your task is to create a daily transaction quality report.
+
+The final report should contain:
+- Transaction date
+- Total number of records
+- Number of successful transactions
+- Number of failed transactions
+- Number of missing amounts
+- Total successful transaction amount
+Before writing SQL, answer these planning questions in your notebook:
+- What is the output grain?
+- Which table will you use?
+- Which column will you group by?
+- Which aggregate functions will you need?
+- How will you count only successful transactions?
+- How will you prevent failed or pending transactions from contributing to successful transaction amount?
+Step C — Write the SQL yourself
+Create the query using:
+- SELECT
+- CASE WHEN
+- COUNT
+- SUM
+- GROUP BY
+Important: Do not remove or modify the suspicious records yet. The purpose is to discover the quality issues, not hide them.
+Step D — Investigate the data
+Write a second query to investigate:
+1. Duplicate transaction IDs.
+2. Missing amounts.
+3. Invalid or unexpected transaction statuses.
+4. Negative transaction amounts.
+Don't look for the expected output yet. First, make your own attempt. If something doesn't work, show me the SQL and error message.
+4. Interview drill — 10 minutes
+Question:
+
+A dashboard shows 1,000 successful transactions, but your database validation query shows 1,003 records.
+
+How would you investigate the difference before reporting it to management?
+
+Try explaining your answer in 4–6 sentences.
+
+Think about:
+- Duplicate records
+- Filtering conditions
+- Date ranges
+- Data refresh timing
+- Differences between the source and dashboard query

@@ -1,1 +1,53 @@
+1. What is the difference between WHERE and HAVING?
+2. Why can duplicate keys increase the number of rows after a JOIN?
+3. What happens when you use SUM(amount) and some amounts are NULL?
+4. What is the difference between COUNT(*) and COUNT(amount)?
+5. What does a CTE help us do?
 
+Use the daily_transactions table from yesterday's exercise. If you don't have it, recreate it using the previous lesson's SQL.
+Your task: Merchant performance report
+Create a report for December 2026 containing:
+Output column	Meaning
+merchant_id	Merchant identifier
+successful_txns	Number of successful transactions
+failed_txns	Number of failed transactions
+successful_amount	Sum of successful transaction amounts
+average_success_amount	Average successful transaction amount
+Only show merchants whose successful transaction amount is greater than 500.
+Your query-planning worksheet
+Before writing code, fill in these decisions:
+Planning question	Your decision
+What does one output row represent?	?
+Which table will you use?	?
+What date condition will you use?	?
+How will you count successful transactions?	?
+How will you count failed transactions?	?
+How will you calculate successful amount?	?
+Should the final filter use WHERE or HAVING?	?
+Your coding requirements
+Write one SQL query using:
+- At least one CTE.
+- CASE WHEN.
+- GROUP BY.
+- SUM() and AVG().
+- HAVING.
+Debugging challenge: Remember that the sample data contains a duplicated transaction ID. Don't silently delete it. Decide how you would investigate it and explain whether it affects your report.
+
+Try to complete the query before asking AI for help. If it fails, share the query and the error rather than replacing it with an AI-generated answer.
+4. Interview drill — 10 minutes
+Question:
+
+A manager says:
+
+"Your SQL query is returning a total transaction amount of NPR 25,000, but the previous report showed NPR 20,000. Explain why."
+
+Give a structured answer.
+
+Think about:
+- Different date filters.
+- Duplicate records.
+- Different transaction statuses.
+- NULL values.
+- JOIN multiplication.
+- Different aggregation levels.
+Try to explain how you would investigate the discrepancy, not just list possible causes.

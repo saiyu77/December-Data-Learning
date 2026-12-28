@@ -66,9 +66,16 @@ NIC Asia	  1	              1	         400.00
 Task C — Data-quality investigation
 Answer:
 1. How many transactions have missing amounts?
+= There's only one transaction with missing amount.
+
 2. Should the missing amount be replaced with zero?
+= No, the  missing amount should not be replaced with zero. 
+
 3. Is there a difference between counting successful transactions and counting successful transactions with available amounts?
+= Yes, there will be a difference between them because without counting the missing amount which is unknown there is will be some slight difference in the total amount.
+
 4. What would happen if transaction 1004 were counted in the transaction total but excluded from the amount total?
+= If we happen to do that then there would be conflict on the data quality.
 
 Task D — Grafana design
 If you have access to your local Grafana environment, open your existing practice dashboard and review:
@@ -82,13 +89,8 @@ If you have access to your local Grafana environment, open your existing practic
 Question:
 
 "Suppose a manager tells you that the transaction amount shown on a Grafana dashboard is higher than the amount in the database. How would you investigate?"
+= I would investigate the following things:
+a. Check whether the sql query is written correctly in the grafana for aggregation function and also if there is any filter like datetime.
+b. Then check for duplicate or missing amount if it is present in the dataset or not and handle them.
+c. Check for duplication cause while using JOIN 
 
-Answer in 4–6 sentences.
-
-Think about:
-- SQL aggregation.
-- Duplicate records.
-- JOIN multiplication.
-- Dashboard query filters.
-- NULL handling.
-- Reconciliation between the source and displayed metric.

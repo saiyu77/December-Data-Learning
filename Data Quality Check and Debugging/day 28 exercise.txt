@@ -1,0 +1,80 @@
+1. What is the difference between COUNT(*) and COUNT(amount)?
+2. Why can a LEFT JOIN still result in fewer records after a subsequent aggregation?
+3. What is the difference between ROW_NUMBER() and DENSE_RANK()?
+4. Why should you check duplicate keys before joining tables?
+5. What is the difference between WHERE and HAVING?
+
+Today's exercise uses fictional transaction data.
+
+Step A — Create the table
+
+CREATE TABLE sql_debug_practice (
+    txn_id INT,
+    merchant_id INT,
+    status VARCHAR(20),
+    txn_date TIMESTAMP,
+    amount NUMERIC(10,2)
+);
+
+INSERT INTO sql_debug_practice VALUES
+(601, 101, 'SUCCESS', '2026-12-01 09:00:00', 500),
+(602, 101, 'SUCCESS', '2026-12-15 11:30:00', NULL),
+(603, 101, 'FAILED',  '2026-12-20 14:00:00', 200),
+(604, 102, 'SUCCESS', '2026-12-31 23:59:00', 800),
+(605, 102, 'SUCCESS', '2027-01-01 00:00:00', 400),
+(606, 103, 'SUCCESS', '2026-12-10 10:00:00', 600),
+(607, 103, 'SUCCESS', '2026-12-10 10:00:00', 600),
+(608, 104, 'FAILED',  '2026-12-25 15:00:00', 300),
+(609, 104, 'SUCCESS', '2026-12-28 16:00:00', 900),
+(610, 105, 'SUCCESS', '2026-12-30 17:00:00', 0);
+
+Step B — Business question
+The reporting team needs a December 2026 merchant report containing:
+Column	Meaning
+merchant_id	Merchant identifier
+total_records	All transaction records
+successful_txns	Successful transaction count
+failed_txns	Failed transaction count
+missing_amounts	Successful records with missing amounts
+successful_amount	Total successful transaction amount
+Your job is to write one SQL query that produces this report.
+Step C — Plan before coding
+Fill in these decisions first:
+Planning question	Your decision
+What does one output row represent?	?
+Which date range should be included?	?
+How will you count all records?	?
+How will you count successful transactions?	?
+How will you count missing successful amounts?	?
+How will you calculate successful amount?	?
+Which column should be used for grouping?	?
+Step D — Write the SQL independently
+Requirements:
+- Use WHERE.
+- Use CASE WHEN.
+- Use COUNT() and SUM().
+- Use GROUP BY.
+- Handle NULL values correctly.
+- Use a date range that includes all of December 31 but excludes January 1.
+Don't delete duplicate records or replace missing amounts just to make the output look cleaner.
+Step E — Investigate suspicious data
+Write separate queries to investigate:
+1. Duplicate transaction IDs.
+2. Missing transaction amounts.
+3. Zero transaction amounts.
+4. Records outside December.
+You don't have to solve every data issue today. You need to identify them and explain why they matter.
+4. Interview drill — 10 minutes
+Question:
+
+You have written a SQL query for a monthly transaction report. It runs without errors, but the reported amount is higher than the actual business total.
+
+How would you debug it?
+
+Explain in 4–6 sentences. Include:
+- Date boundaries.
+- Duplicate records.
+- JOIN multiplication.
+- Transaction statuses.
+- NULL handling.
+Try to explain the order in which you would investigate the problem.

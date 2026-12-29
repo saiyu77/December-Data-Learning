@@ -1,8 +1,17 @@
 1. What is the difference between GROUP BY and PARTITION BY?
+= GROUP BY combines rows into summary rows while PARTITION BY calculates across related rows while retained the original rows.
+
 2. Why would you use ROW_NUMBER() instead of RANK()?
+= ROW_NUMBER() assigns a unique sequential number even when the values are same while RANK() assign ranks, leaving gaps after ties.
+
 3. What happens if a JOIN key appears twice in the merchant table?
+= If a JOIN key appears twice in the merchant table then after joining with another table there will be duplicate rows.
+
 4. What is the difference between INNER JOIN and LEFT JOIN?
+= INNER JOINS combines the tables with only matching records while LEFT JOIN combines the tables with all left records and only matching records from right sides.
+
 5. Why should you check the number of rows before and after a JOIN?
+= We should check the number of rows before and after a JOIN because there might be a chance of duplicate value being produced.
 
   Use fictional data. Create two tables:
 

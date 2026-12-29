@@ -1,8 +1,14 @@
 1. What is the difference between a CTE and a subquery?
+= CTE(Common Table Expression) is a temporary named result that can be created inside a query which can be used in the main query while subquery is simply a query written inside another query.
+
 2. Why do we use HAVING after GROUP BY?
+= HAVING is a condition that perform aggregation calculations on grouped result therefore it is used after groupby.
+
 3. What happens when a SUM() calculation encounters NULL?
+= When SUM() encounters a NULL value it simply ignores it and calculate the available values.
+
 4. Why can duplicate transaction IDs affect a transaction report?
-5. What is the difference between COUNT(*) and COUNT(amount)?
+= Duplicate transaction IDs can affect a transaction report because of the use of JOIN which can multiply the duplicated values.
 
 Use the fictional daily_transactions table from Day 24. If you don't have it, recreate the same sample data from that lesson.
 Business question

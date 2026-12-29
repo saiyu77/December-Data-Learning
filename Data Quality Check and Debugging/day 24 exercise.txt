@@ -1,7 +1,17 @@
 1. What is the difference between COUNT(amount) and COUNT(*)?
+= COUNT(amount) counts the rows in amount column and ignores null values while COUNT(*) counts the all rows including the null values.
+
 2. Why can a LEFT JOIN preserve unmatched records but a later groupby() still drop them in pandas?
+= It is because groupby() in pandas have a default value to drop null values.
+
 3. What are the three main stages of ETL?
+= The three main stages of ETL are: 
+a. EXTRACT: it collect data from source
+b. Transform: it cleans and prepare the date
+c. Load: it store the prepared data in the destination.
+
 4. Why should you validate data before displaying it on a dashboard?
+= We should validate data before displaying it on a dashboard because it may have miscalculated value due to presence of missing and duplicated value, also the false filter and use of join can change the way data is shown.
 
 Today's exercise uses fictional fintech data. You can run it in PostgreSQL.
 Step A — Create your practice table

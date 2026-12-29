@@ -1,12 +1,21 @@
 1. What is the difference between ETL and ELT?
+= ETL(Extract Transform and Load) transforms data before loading in the destination storage while ELT(Extract Load and Transform) transforms data after loading in the destination storage.
+
 2. What is the difference between a Grafana data source and a panel?
+= Grafana data source is place to link the data from source to grafana dashboard while a panel is made in the dashboard section where individual charts are formed using query.
+
 3. Why should you use a LEFT JOIN instead of an INNER JOIN when unmatched transactions must be retained?
+= It is better to use left join rather then inner join when we need to keep unmatched transaction because left join joins the table from left side and only matching from right side while inner join only returns matching records from both table.
+
 4. What is the difference between a metric and a dimension?
+= The difference between them is metric is a numerical value being measures while dimension is a attribute used to group data.
+
 5. Why is it important to reconcile dashboard numbers against database results?
+= It is important to reconcile dashboard number against database results because they might be a case of missing and duplicate data being calculated and false datetime and filter may have been used.
 
 Hands-on task — 30 minutes
 Main challenge
- Build a SQL-powered transaction monitoring report.
+Build a SQL-powered transaction monitoring report.
 
 Use this synthetic PostgreSQL table:
 
@@ -54,23 +63,8 @@ Using the data, think about:
 2. Which merchant has the highest successful transaction amount?
 3. Why can the number of successful transactions differ from the number of available amounts?
 4. What happens if you use SUM(COALESCE(amount, 0)) instead of SUM(amount)? Does it change the total here?
-Task D — Grafana practice
-If your local Grafana environment is available:
-- Open your practice dashboard.
-- Review one existing panel.
-- Check its SQL query.
-- Confirm that its visualisation matches the returned data.
-- Check its units and title.
 
-"Your Grafana dashboard shows 1,000 successful transactions, but your PostgreSQL query returns 950. How would you investigate?"
-
-Structure your answer around:
-1. SQL filters and date ranges.
-2. Dashboard time range.
-3. Duplicate or missing records.
-4. Aggregation logic.
-5. Data refresh and source consistency.
-
+For more learning resources:-
 - Grafana PostgreSQL data source documentation — SQL queries, time series and alerting.
 - Grafana dashboard best practices — dashboard design and readability.
 - Grafana dashboards and transformations — how query results become visualisations.

@@ -1,8 +1,17 @@
 1. What is the difference between WHERE and HAVING?
+= WHERE is a condition used on individual rows before grouping them while HAVING is also a condition used on grouped rows.
+
 2. Why can duplicate keys increase the number of rows after a JOIN?
+= Join is use to combine tables together so even if there is duplicate on either table, the value can multiply when joined.
+
 3. What happens when you use SUM(amount) and some amounts are NULL?
+= When we use SUM(amount) and some amounts are NULL then the function calculates only those with value and ignore the null amounts.
+
 4. What is the difference between COUNT(*) and COUNT(amount)?
+= COUNT(*) counts the rows also includes the null value while COUNT(amount) counts the rows from amount columns but ignores the null values.
+
 5. What does a CTE help us do?
+= CTE(Common Table Expression) is used to make complex query to break down into smaller query which can be reused and also it makes debugging easy.
 
 Use the daily_transactions table from yesterday's exercise. If you don't have it, recreate it using the previous lesson's SQL.
 Your task: Merchant performance report

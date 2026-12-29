@@ -1,0 +1,92 @@
+1. What is the difference between ETL and ELT?
+2. What does an Airflow DAG represent?
+3. What is the difference between a task and a DAG?
+4. Why should we check duplicate transaction IDs before loading data?
+5. Why might a SQL query execute successfully but still produce incorrect results?
+
+Today's task is to build a small ETL validation report using fictional data.
+
+You can use PostgreSQL locally. You don't need to change your Airflow DAG today.
+Step A — Create the source and destination tables
+
+CREATE TABLE source_txn (
+    txn_id INT,
+    merchant_id INT,
+    status VARCHAR(20),
+    amount NUMERIC(10,2)
+);
+
+INSERT INTO source_txn VALUES
+(701, 101, 'SUCCESS', 500),
+(702, 101, 'SUCCESS', 300),
+(703, 102, 'FAILED', 200),
+(704, 102, 'SUCCESS', 800),
+(705, 103, 'SUCCESS', 600),
+(706, 103, 'SUCCESS', 400);
+
+CREATE TABLE target_txn (
+    txn_id INT,
+    merchant_id INT,
+    status VARCHAR(20),
+    amount NUMERIC(10,2)
+);
+
+INSERT INTO target_txn VALUES
+(701, 101, 'SUCCESS', 500),
+(702, 101, 'SUCCESS', 300),
+(704, 102, 'SUCCESS', 800),
+(705, 103, 'SUCCESS', 600),
+(705, 103, 'SUCCESS', 600),
+(706, 103, 'SUCCESS', 400);
+
+Step B — Business requirement
+The reporting team expects all successful source transactions to be represented exactly once in the destination.
+
+Your task is to write a SQL validation report that compares the source and destination.
+
+The final output should contain:
+Column	Meaning
+source_count	Number of successful source transactions
+target_count	Number of successful destination records
+source_amount	Total successful source amount
+target_amount	Total successful destination amount
+Step C — Plan your query
+Before writing SQL, complete these decisions:
+Planning question	Your decision
+Which records should be compared?	?
+Which column should be used to match records?	?
+Should you filter failed transactions?	?
+Which aggregate functions do you need?	?
+How will you compare the two tables?	?
+What does a difference between counts indicate?	?
+Step D — Write the query yourself
+Requirements:
+- Use at least two CTEs.
+- Use WHERE.
+- Use COUNT().
+- Use SUM().
+- Compare the source and destination results.
+Don't immediately remove the duplicate destination record. Your first job is to identify the discrepancy.
+Step E — Investigate the difference
+Write a separate query to identify transaction IDs that appear more than once in the destination.
+
+Then explain:
+- Why is the destination count different?
+- Why might the total amount also differ?
+- Would you delete a duplicate immediately?
+- What validation would you perform before trusting the destination table?
+Do not look for the expected output or ask AI to construct the query before making your first attempt.
+4. Interview drill — 10 minutes
+Question:
+
+An Airflow DAG runs successfully, but the destination reporting table contains fewer transactions than the source table.
+
+How would you investigate the problem?
+
+Structure your answer around:
+1. Source data validation.
+2. SQL filtering conditions.
+3. Transformation logic.
+4. Load failures or duplicate handling.
+5. Source-to-target reconciliation.
+Try to explain the investigation in 4–6 sentences as if you're speaking to a data engineering interviewer.
